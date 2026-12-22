@@ -2,905 +2,547 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Samuel Parera — Game Designer</title>
-<meta name="description" content="Samuel Parera — Game Designer based in Bangalore. 7+ years designing slots, casual, VR, AR, RTS and card games. Currently at Zynga." />
-
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Samuel Parera — Senior Game Designer</title>
+<meta name="description" content="Samuel Parera is a senior game designer in Bangalore with 9+ years across match-3, strategy, card, educational, AR, VR and casino games. Currently at Zynga." />
+<meta name="theme-color" content="#1D2BB8" />
+<link rel="canonical" href="https://samuelparera.github.io/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://samuelparera.github.io/" />
+<meta property="og:title" content="Samuel Parera — Senior Game Designer" />
+<meta property="og:description" content="Selected work across match-3, strategy, card, educational, AR, VR and casino games." />
+<meta property="og:image" content="https://samuelparera.github.io/images/share.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D2BB8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23fff'%3ESP%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
 
 <style>
   :root{
-    --bg:#0C0917;
-    --panel:#141026;
-    --panel-2:#1C1638;
-    --line:rgba(255,255,255,0.09);
-    --ink:#F5F1E8;
-    --muted:#928BB0;
-    --violet:#9D6BFF;
-    --violet-deep:#6B3FE0;
-    --pink:#FF5D8F;
-    --gold:#FFC552;
-    --grad:linear-gradient(105deg,var(--violet) 0%, var(--pink) 100%);
-    --maxw:1180px;
-    --r:18px;
+    --blue:#1D2BB8;
+    --ink:#15172B;
+    --soft:#565A73;
+    --line:#DCDEE9;
+    --game:#8A1E4F;      /* changes to match the game on screen */
+    --pad:clamp(20px,4.5vw,64px);
+    color-scheme:light;
   }
-
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:"Inter",system-ui,sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  body.locked{overflow:hidden}
-  body::before{
-    content:"";position:fixed;inset:0;z-index:-2;
-    background:
-      radial-gradient(600px 500px at 12% -5%, rgba(157,107,255,0.20), transparent 60%),
-      radial-gradient(620px 520px at 92% 8%, rgba(255,93,143,0.16), transparent 60%),
-      radial-gradient(700px 600px at 60% 100%, rgba(107,63,224,0.15), transparent 60%);
-  }
-  body::after{
-    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0.5;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  }
+  html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+  body{font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  img{display:block}
+  :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+  h1,h2,h3{font-stretch:125%;font-weight:800;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+  p{text-wrap:pretty}
+  .wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:16px;top:12px;z-index:20;background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:10px;font-weight:700;text-decoration:none;background:#fff;color:var(--ink);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  /* ---------- top bar ---------- */
+  header{background:var(--blue);color:#fff}
+  header .wrap{display:flex;align-items:center;gap:28px;min-height:84px}
+  header .name{font-weight:800;font-stretch:125%;text-decoration:none;margin-right:auto;white-space:nowrap}
+  header nav{display:flex;gap:26px}
+  header nav a{text-decoration:none;font-weight:600;padding:8px 0}
+  header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
-  .eyebrow{
-    font-family:"Space Mono",monospace;
-    font-size:12px;letter-spacing:0.22em;text-transform:uppercase;
-    color:var(--violet);
-  }
+  /* ---------- opening ---------- */
+  .open{position:relative;background:var(--blue);color:#fff;overflow:hidden}
+  .open .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);grid-template-rows:minmax(0,1fr);height:calc(100vh - 84px);height:calc(100svh - 84px);min-height:540px;max-height:840px}
+  .say{align-self:center;padding-bottom:40px}
+  h1{font-size:clamp(2.35rem,5vw,4.7rem);letter-spacing:-.035em;line-height:1}
+  .say p{margin-top:26px;max-width:32em;font-size:clamp(1.0625rem,1.4vw,1.22rem);color:#E3E6FF}
+  .say b{color:#fff}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .wall{overflow:hidden;margin-right:calc(var(--pad)*-1)}
+  .tilt{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:112%;margin:-130px 0 0 5%;transform:rotate(5deg);transform-origin:50% 400px}
+  .col{display:flex;flex-direction:column;gap:18px;height:max-content;animation:drift 60s linear infinite}
+  .col+.col{animation-direction:reverse;animation-duration:74s}
+  .col img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+  @keyframes drift{to{transform:translateY(calc(-50% - 9px))}}
+  .still .col{animation-play-state:paused}
+  .pause{position:absolute;right:20px;bottom:20px;z-index:3;background:var(--ink);color:#fff;font-weight:600;font-size:.9375rem;padding:9px 16px;border-radius:9px}
 
-  /* ---------- HUD nav ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(14px);
-    background:rgba(12,9,23,0.62);
-    border-bottom:1px solid var(--line);
-  }
-  .hud{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:"Unbounded";font-weight:700;font-size:16px;letter-spacing:0.01em}
-  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px var(--violet)}
-  nav{display:flex;align-items:center;gap:26px}
-  nav a{font-size:14px;color:var(--muted);transition:color .2s}
-  nav a:hover{color:var(--ink)}
-  .icon{width:19px;height:19px;display:block;flex:none}
-  .nav-icons{display:flex;align-items:center;gap:4px}
-  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;color:var(--muted);border:1px solid transparent;transition:all .2s}
-  .icon-btn:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
-  .foot-links .icon{width:15px;height:15px}
-  .status{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:"Space Mono",monospace;font-size:12px;color:var(--ink);
-    padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);
-  }
-  .status .blink{width:8px;height:8px;border-radius:50%;background:#41E08B;box-shadow:0 0 10px #41E08B;animation:blink 2s infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+  /* ---------- the games ---------- */
+  #work{background:var(--game);color:#fff;transition:background-color .6s ease}
+  .show{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(28px,4.5vw,72px)}
+  .index{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .index a{padding:7px 0;text-decoration:none;font-weight:600;line-height:1.3;opacity:.72;transition:opacity .2s,transform .2s;transform-origin:0 50%}
+  .index a:hover{opacity:1}
+  .index a[aria-current]{opacity:1;font-weight:800;transform:scale(1.14)}
+  .game{max-width:max(560px,110vh);padding:clamp(48px,7vh,96px) 0;scroll-margin-top:0}
+  .game h2{font-size:clamp(2rem,4.7vw,4.2rem);letter-spacing:-.035em}
+  .game .kind{margin-top:12px;font-weight:600;font-size:1.125rem}
+  .frame{position:relative;display:block;width:100%;margin-top:26px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:rgba(0,0,0,.22)}
+  .frame img,.frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+  .frame svg{position:absolute;inset:0;margin:auto;height:72%;width:auto;aspect-ratio:1;color:#fff}
+  .frame.art{background:rgba(255,255,255,.13)}
+  .play{position:absolute;left:20px;bottom:20px;background:#fff;color:var(--ink);font-weight:700;padding:12px 20px;border-radius:10px}
+  .play::before{content:"";display:inline-block;margin-right:10px;border:7px solid transparent;border-left:11px solid var(--ink);border-right:0;vertical-align:-1px}
+  .thumbs{display:flex;gap:12px;margin-top:12px}
+  .thumbs button{position:relative;flex:0 1 150px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;opacity:.72;transition:opacity .2s}
+  .thumbs button:hover{opacity:1}
+  .thumbs button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px #fff}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  .thumbs .v::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:12px solid transparent;border-left:19px solid #fff;border-right:0;filter:drop-shadow(0 1px 4px #000)}
+  .info{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 56px;margin-top:28px}
+  .info p{max-width:38em}
+  .info strong{display:block;margin-bottom:4px}
+  .info .btn{margin-top:18px}
+  .info div>.btn:first-child{margin-top:0}
+  /* white line drawings, for games without public artwork */
+  [id^="s-"],[id^="s-"] *{fill:none;stroke:currentColor;stroke-width:2.2}
+  [id^="s-"] [stroke="none"]{fill:currentColor;stroke:none}
 
-  /* ---------- hero ---------- */
-  .hero{padding:88px 0 70px;position:relative}
-  .hero-tag{margin-bottom:22px}
-  .headline{
-    font-family:"Unbounded";font-weight:800;
-    font-size:clamp(48px,9vw,120px);
-    line-height:0.95;letter-spacing:-0.02em;
-  }
-  .headline .reel{display:block;overflow:hidden}
-  .headline .reel span{display:block;transform:translateY(110%);animation:settle .9s cubic-bezier(.16,1,.3,1) forwards}
-  .headline .reel:nth-child(2) span{animation-delay:.12s}
-  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  @keyframes settle{to{transform:translateY(0)}}
+  /* ---------- the rest ---------- */
+  .part{padding:clamp(64px,9vw,120px) 0}
+  .part h2{font-size:clamp(1.9rem,4vw,3.3rem)}
+  .lead{max-width:36em;margin-top:16px;font-size:1.1875rem}
+  .jobs{margin-top:32px}
+  .job{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:12px 48px;padding:34px 0;border-top:2px solid var(--line)}
+  .job:first-child{border:0}
+  .job h3{font-size:1.45rem}
+  .job .role{font-weight:700;margin-top:12px}
+  .job .when{color:var(--soft)}
+  .job ul{padding-left:1.1em}
+  .job li+li{margin-top:7px}
+  .job li::marker{color:var(--blue)}
+  .made{margin-top:16px;color:var(--soft)}
+  .made a{color:var(--blue);font-weight:700;text-underline-offset:4px}
 
-  .lede{
-    max-width:620px;margin:30px 0 0;font-size:clamp(17px,2vw,21px);color:#D9D3E6;
-    opacity:0;animation:fade .8s ease .5s forwards;
-  }
-  .lede b{color:var(--ink);font-weight:600}
-  @keyframes fade{to{opacity:1}}
+  #ai{background:var(--ink);color:#fff}
+  #ai .lead{color:#D3D6EA}
+  table{width:100%;border-collapse:collapse;margin-top:36px;text-align:left;font-size:1.125rem}
+  th,td{padding:18px 24px 18px 0;vertical-align:top;border-top:1px solid #434763}
+  thead th{border:0;color:#B9BDD8;font-weight:500;font-size:1rem;padding-bottom:10px}
+  tbody th{font-weight:800;font-stretch:125%;width:24%}
+  td{width:38%}
 
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;opacity:0;animation:fade .8s ease .65s forwards}
-  .btn{
-    display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
-    padding:14px 24px;border-radius:12px;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease;
-    border:none;font-family:inherit;
-  }
-  .btn-primary{background:var(--grad);color:#12091f;box-shadow:0 8px 30px rgba(157,107,255,0.35)}
-  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(157,107,255,0.5)}
-  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
-  .btn-ghost:hover{transform:translateY(-3px);border-color:var(--violet)}
+  .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 72px;margin-top:28px}
+  .cols>div>p+p{margin-top:16px}
+  .photo{width:min(100%,280px);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-bottom:24px}
+  .sheet h3{font-size:1.0625rem;margin-bottom:6px;letter-spacing:0;font-stretch:100%}
+  .sheet>div+div{margin-top:28px}
+  dl div{display:flex;justify-content:space-between;gap:20px;padding:8px 0;border-bottom:1px solid var(--line)}
+  dt{color:var(--soft)}
+  dd{font-weight:600;text-align:right}
 
-  .stats{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px;
-    opacity:0;animation:fade .8s ease .8s forwards;
-  }
-  .stat{border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;background:linear-gradient(180deg,var(--panel),transparent)}
-  .stat .num{font-family:"Unbounded";font-weight:700;font-size:clamp(26px,3.4vw,38px);line-height:1}
-  .stat .lbl{font-family:"Space Mono",monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  #contact{background:var(--blue);color:#fff}
+  #contact h2{font-size:clamp(2.2rem,5.6vw,5rem);letter-spacing:-.035em}
+  footer{background:var(--blue);color:#E3E6FF;font-size:.9375rem}
+  footer .wrap{padding-block:26px 40px;border-top:0}
 
-  .marquee{margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;position:relative}
-  .marquee-track{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:scroll 24s linear infinite}
-  .marquee-track span{font-family:"Unbounded";font-weight:600;font-size:16px;color:var(--muted);display:inline-flex;align-items:center;gap:44px}
-  .marquee-track span::after{content:"◆";color:var(--violet);font-size:9px}
-  @keyframes scroll{to{transform:translateX(-50%)}}
-
-  /* ---------- section shell ---------- */
-  section{padding:96px 0}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:44px;flex-wrap:wrap}
-  .sec-title{font-family:"Unbounded";font-weight:700;font-size:clamp(28px,4.5vw,46px);letter-spacing:-0.01em}
-  .sec-note{color:var(--muted);max-width:340px;font-size:15px}
-
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  /* ---------- work ---------- */
-  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
-  .chip{
-    font-family:"Space Mono",monospace;font-size:13px;letter-spacing:0.04em;
-    padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
-    color:var(--muted);cursor:pointer;transition:all .2s;
-  }
-  .chip:hover{color:var(--ink);border-color:var(--violet)}
-  .chip.active{color:#12091f;background:var(--grad);border-color:transparent;font-weight:700}
-
-  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
-  .card{
-    grid-column:span 4;position:relative;border:1px solid var(--line);border-radius:var(--r);
-    padding:26px;background:linear-gradient(165deg,var(--panel),var(--bg));overflow:hidden;
-    transition:transform .25s ease, border-color .25s ease;min-height:220px;
-    display:flex;flex-direction:column;cursor:pointer;text-align:left;
-  }
-  .card:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
-  .card.feat{grid-column:span 6;min-height:280px}
-  .card::before{
-    content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;
-    background:radial-gradient(400px 200px at 80% -10%, rgba(157,107,255,0.22), transparent 70%);
-  }
-  .card:hover{transform:translateY(-6px);border-color:var(--violet)}
-  .card:hover::before{opacity:1}
-  .card .genre{
-    align-self:flex-start;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:0.12em;
-    text-transform:uppercase;padding:5px 11px;border-radius:999px;
-    color:var(--violet);border:1px solid rgba(157,107,255,0.4);background:rgba(157,107,255,0.08);
-  }
-  .card h3{font-family:"Unbounded";font-weight:600;font-size:clamp(19px,2.4vw,26px);margin:18px 0 8px;line-height:1.1;position:relative}
-  .card .studio{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);margin-bottom:12px;position:relative}
-  .card p{color:#C7C0D8;font-size:14.5px;position:relative;flex:1}
-  .card .open-hint{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink);position:relative}
-  .card .open-hint .arrow{transition:transform .2s}
-  .card:hover .open-hint .arrow{transform:translateX(5px)}
-  .feat h3{font-size:clamp(24px,3vw,34px)}
-  .card.hide{display:none}
-  .card .meta-row{display:flex;align-items:center;gap:10px;position:relative}
-  .card .count{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted)}
-  .ip-badge{position:absolute;top:22px;right:22px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:0.1em;color:var(--gold);border:1px solid rgba(255,197,82,0.4);padding:4px 9px;border-radius:6px}
-
-  /* ---------- modal / overlay ---------- */
-  .overlay{
-    position:fixed;inset:0;z-index:100;display:none;
-    align-items:flex-start;justify-content:center;
-    background:rgba(6,4,14,0.72);backdrop-filter:blur(8px);
-    padding:40px 20px;overflow-y:auto;
-  }
-  .overlay.open{display:flex}
-  .modal{
-    width:100%;max-width:760px;background:linear-gradient(180deg,var(--panel-2),var(--panel));
-    border:1px solid var(--line);border-radius:var(--r);position:relative;
-    box-shadow:0 30px 80px rgba(0,0,0,0.6);
-    animation:pop .35s cubic-bezier(.16,1,.3,1);
-  }
-  @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
-  .modal-head{padding:34px 34px 22px;border-bottom:1px solid var(--line);position:relative}
-  .modal .genre{
-    display:inline-block;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:0.12em;
-    text-transform:uppercase;padding:5px 11px;border-radius:999px;
-    color:var(--violet);border:1px solid rgba(157,107,255,0.4);background:rgba(157,107,255,0.08);
-  }
-  .modal .ip-tag{margin-left:8px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:0.1em;color:var(--gold);border:1px solid rgba(255,197,82,0.4);padding:4px 9px;border-radius:6px}
-  .modal h2{font-family:"Unbounded";font-weight:700;font-size:clamp(24px,4vw,36px);margin:16px 0 6px;line-height:1.05}
-  .modal .studio{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted)}
-  .modal-close{
-    position:absolute;top:22px;right:22px;width:40px;height:40px;border-radius:12px;
-    background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:20px;
-    cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;
-  }
-  .modal-close:hover{border-color:var(--pink);transform:rotate(90deg)}
-  .modal-body{padding:26px 34px 34px}
-  .modal-body .desc{color:#D9D3E6;font-size:16px;margin-bottom:26px;overflow-wrap:break-word;word-break:break-word}
-  .block-label{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
-
-  /* ---- media carousel (images + youtube, mixed) ---- */
-  .carousel{position:relative;margin-bottom:28px}
-  .car-window{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
-  .car-track{display:flex;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-  .slide{min-width:100%;aspect-ratio:16/9;position:relative;background:#0a0713;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  .slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.45);transform:scale(1.15)}
-  .slide .fg{position:relative;width:100%;height:100%;object-fit:contain}
-  .slide.video img{width:100%;height:100%;object-fit:cover;display:block}
-  .slide.is-placeholder img{width:100%;height:100%;object-fit:cover;display:block}
-  .slide iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .slide .play-btn{
-    position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
-    background:var(--grad);display:flex;align-items:center;justify-content:center;
-    color:#12091f;font-size:22px;box-shadow:0 8px 30px rgba(157,107,255,0.5);
-    cursor:pointer;border:none;
-  }
-  .slide.video{cursor:pointer}
-  .slide .vlabel{position:absolute;left:14px;bottom:12px;background:rgba(6,4,14,0.72);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;pointer-events:none}
-  .car-btn{
-    position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
-    background:rgba(6,4,14,0.66);border:1px solid var(--line);color:var(--ink);font-size:22px;
-    cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;transition:all .2s;
-  }
-  .car-btn:hover{background:var(--violet-deep);border-color:var(--violet)}
-  .car-btn.prev{left:12px}
-  .car-btn.next{right:12px}
-  .car-btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-  .car-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
-  .car-dots button{width:9px;height:9px;border-radius:50%;border:none;background:var(--line);cursor:pointer;padding:0;transition:all .2s}
-  .car-dots button.active{background:var(--violet);width:24px;border-radius:5px}
-  .modal-links{display:flex;flex-wrap:wrap;gap:12px}
-  .modal-links .btn{font-size:14px;padding:12px 20px}
-  .empty-note{color:var(--muted);font-size:14px;font-style:italic}
-
-  /* ---------- experience ---------- */
-  .timeline{position:relative;padding-left:8px}
-  .job{display:grid;grid-template-columns:180px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line)}
-  .job:last-child{border-bottom:1px solid var(--line)}
-  .job .when{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted)}
-  .job .when .dur{display:block;color:var(--violet);margin-top:4px}
-  .job h3{font-family:"Unbounded";font-weight:600;font-size:22px;margin-bottom:4px}
-  .job .role{color:var(--pink);font-weight:600;font-size:15px;margin-bottom:14px}
-  .job ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-  .job li{padding-left:22px;position:relative;color:#C7C0D8;font-size:15px}
-  .job li::before{content:"▸";position:absolute;left:0;color:var(--violet)}
-
-  /* ---------- skills + tools ---------- */
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-  .box{border:1px solid var(--line);border-radius:var(--r);padding:32px;background:var(--panel)}
-  .box h3{font-family:"Unbounded";font-weight:600;font-size:20px;margin-bottom:22px}
-  .tags{display:flex;flex-wrap:wrap;gap:10px}
-  .tag{padding:9px 15px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line);font-size:14px}
-  .tag:hover{border-color:var(--violet)}
-  .tool{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
-  .tool:last-child{border-bottom:none}
-  .tool .use{color:var(--muted);font-family:"Space Mono",monospace;font-size:12.5px}
-
-  /* ---------- awards ---------- */
-  .awards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .award{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:linear-gradient(165deg,rgba(255,197,82,0.06),var(--panel))}
-  .award .yr{font-family:"Space Mono",monospace;font-size:12px;color:var(--gold);letter-spacing:0.1em}
-  .award h3{font-family:"Unbounded";font-weight:600;font-size:19px;margin:12px 0 8px}
-  .award p{color:#C7C0D8;font-size:14px}
-
-  /* ---------- about ---------- */
-  .about-grid{display:grid;grid-template-columns:0.85fr 1.4fr 1fr;gap:40px;align-items:start}
-  .about-grid p{color:#D9D3E6;font-size:17px;margin-bottom:18px}
-  .about-photo{width:100%;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);position:relative;background:var(--panel-2)}
-  .about-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -60px 80px -30px rgba(12,9,23,0.7);pointer-events:none}
-  .about-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-  .facts{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--panel)}
-  .facts .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-  .facts .row:last-child{border:none}
-  .facts .k{color:var(--muted);font-family:"Space Mono",monospace;font-size:12.5px}
-
-  /* ---------- contact ---------- */
-  .contact{text-align:center;padding:110px 0}
-  .contact h2{font-family:"Unbounded";font-weight:800;font-size:clamp(34px,6vw,72px);line-height:1;letter-spacing:-0.02em}
-  .contact .lede{margin:26px auto 0;text-align:center}
-  .contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:38px}
-
-  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13.5px}
-  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
-  .foot .brand{font-size:14px}
-  .foot-links{display:flex;gap:20px}
-  .foot-links a{color:var(--muted);transition:color .2s;display:inline-flex;align-items:center;gap:7px}
-  .foot-links a:hover{color:var(--violet)}
-
-  /* ---------- responsive ---------- */
   @media(max-width:900px){
-    .card,.card.feat{grid-column:span 6}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .about-grid{grid-template-columns:1fr}
-    .about-photo{max-width:300px}
-    .awards{grid-template-columns:1fr}
+    header nav{display:none}
+    .open .wrap{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;min-height:0;gap:36px}
+    .say{padding:36px 0 0}
+    .wall{height:340px;margin-left:calc(var(--pad)*-1)}
+    .tilt{margin:-90px 0 0 -6%}
+    html{scroll-padding-top:0}
+    .show{display:block}
+    .index{top:0;z-index:4;height:auto;flex-direction:row;justify-content:flex-start;gap:22px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;background:var(--game);transition:background-color .6s ease}
+    .index::-webkit-scrollbar{display:none}
+    .index a{flex:none;padding:15px 0;white-space:nowrap}
+    .index a[aria-current]{transform:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+    .game{max-width:none;padding:40px 0 48px;scroll-margin-top:50px}
+    .frame{margin-inline:calc(var(--pad)*-1);width:auto;border-radius:0;aspect-ratio:4/3}
+    button.frame{width:calc(100% + var(--pad)*2)}
+    .info,.job,.cols{grid-template-columns:minmax(0,1fr)}
   }
-  @media(max-width:640px){
-    nav > a:not(.status){display:none}
-    .card,.card.feat{grid-column:span 12}
-    .job{grid-template-columns:1fr;gap:10px}
-    .two-col{grid-template-columns:1fr}
-    .status{display:none}
-    .hero{padding:56px 0 40px}
-    .car-btn{width:36px;height:36px;font-size:19px}
-    .modal-head,.modal-body{padding-left:22px;padding-right:22px}
-    .overlay{padding:16px}
+  @media(max-width:700px){
+    thead{display:none}
+    tr{display:grid;padding:16px 0;border-top:1px solid #434763}
+    th,td,tbody th{border:0;padding:2px 0;width:auto}
+    td::before{content:attr(data-l) ": ";color:#B9BDD8}
   }
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none!important;transition:none!important}
-    .headline .reel span{transform:none}
-    .lede,.cta-row,.stats{opacity:1}
-    .reveal{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+    .col{animation:none}
+    .pause{display:none}
   }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="s-plane" stroke="#17163A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M50 5q9 8 9 24v8l35 22v11L59 60v19l12 9v8l-21-6-21 6v-8l12-9V60L6 70V59l35-22v-8q0-16 9-24z" fill="#3E7BE0"/>
+      <path d="M44 24q6-5 12 0" fill="none" stroke="#fff"/>
+    </g>
+    <g id="s-ice" stroke="#17163A" stroke-width="4">
+      <use href="#s-plane"/>
+      <circle cx="17" cy="24" r="6" fill="#fff"/><circle cx="82" cy="19" r="8" fill="#fff"/><circle cx="87" cy="42" r="4" fill="#fff"/>
+    </g>
+    <g id="s-cards" stroke="#17163A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="16" y="18" width="46" height="66" rx="8" fill="#D9301F" transform="rotate(-14 39 51)"/>
+      <rect x="38" y="17" width="46" height="66" rx="8" fill="#fff" transform="rotate(10 61 50)"/>
+      <path d="M63 32q3 8 11 14 4 4 2 9-3 6-10 4l2 9H56l4-10q-7 0-9-6-1-5 4-9 7-4 8-11z" fill="#17163A" stroke="none"/>
+    </g>
+  </defs>
+</svg>
+
+<a class="skip" href="#work">Skip to the games</a>
+
 <header>
-  <div class="wrap hud">
-    <div class="brand"><span class="dot"></span> Samuel Parera</div>
-    <nav>
-      <a href="#work">Work</a>
+  <div class="wrap">
+    <a class="name" href="#top">Samuel Parera</a>
+    <nav aria-label="Main">
+      <a href="#work">Games</a>
       <a href="#experience">Experience</a>
+      <a href="#ai">Working with AI</a>
       <a href="#about">About</a>
-      <div class="nav-icons">
-        <a class="icon-btn" href="mailto:samy2parera@gmail.com" aria-label="Email">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/samuel-parera-140244aa/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8 8h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49V23H8V8z"/></svg>
-        </a>
-        <a class="icon-btn" href="https://docs.google.com/document/d/1-jYjl4wkxaaGHiRSWDPlHflRekwfAoCp7x9GACY_dAM/preview" target="_blank" rel="noopener" aria-label="Résumé">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
-        </a>
-        <a class="icon-btn" href="tel:+917760230737" aria-label="Phone">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L7.6 9.8a16 16 0 0 0 6 6l1.4-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
-        </a>
-      </div>
-      <a class="status" href="#contact"><span class="blink"></span> Open to opportunities</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="btn" href="https://docs.google.com/document/d/1-jYjl4wkxaaGHiRSWDPlHflRekwfAoCp7x9GACY_dAM/preview" target="_blank" rel="noopener">Résumé</a>
   </div>
 </header>
 
-<main class="wrap">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-tag eyebrow">Game Designer · Bangalore, India</div>
-    <h1 class="headline">
-      <span class="reel"><span>Designing</span></span>
-      <span class="reel"><span class="grad-text">what players<br>come back for.</span></span>
-    </h1>
-    <p class="lede">
-      7+ years turning ideas into shipped games — from <b>Vegas-style slots</b> on globally
-      recognized IP at Zynga, to <b>VR training sims</b>, <b>AR</b>, <b>match-3</b> and
-      <b>real-time strategy</b>. I own the full loop: research, systems, UX, prototyping and documentation.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#work">View selected work <span>↓</span></a>
-      <a class="btn btn-ghost" href="mailto:samy2parera@gmail.com">Get in touch</a>
+<main id="top">
+  <section class="open">
+    <div class="wrap">
+      <div class="say">
+        <h1>I design what players come back for.</h1>
+        <p>I'm a senior game designer at Zynga with <b>9+ years</b> across match-3, strategy, card, educational, AR, VR and casino games. I take features from the first idea to live operations.</p>
+        <div class="cta">
+          <a class="btn" href="#work">See the games</a>
+          <a class="btn line" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <div class="wall" id="wall" aria-hidden="true"></div>
     </div>
+    <button class="pause" id="pause" type="button">Pause motion</button>
+  </section>
 
-    <div class="stats">
-      <div class="stat"><div class="num">7+</div><div class="lbl">Years designing</div></div>
-      <div class="stat"><div class="num">4.5<span style="font-size:.55em">yrs</span></div><div class="lbl">At Zynga</div></div>
-      <div class="stat"><div class="num">9</div><div class="lbl">Shipped projects</div></div>
-      <div class="stat"><div class="num">4</div><div class="lbl">Platforms: mobile · AR · VR · web</div></div>
+  <section id="work" aria-label="Games">
+    <div class="wrap show">
+      <nav class="index" id="index" aria-label="Games"></nav>
+      <div id="games"></div>
     </div>
+    <noscript><p class="wrap">The games need JavaScript to show. My résumé covers the same work.</p></noscript>
+  </section>
 
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>Slots &amp; Casino</span><span>Match-3</span><span>VR Simulation</span><span>Augmented Reality</span><span>Real-Time Strategy</span><span>Card Games</span><span>Educational</span><span>Live Operations</span>
-        <span>Slots &amp; Casino</span><span>Match-3</span><span>VR Simulation</span><span>Augmented Reality</span><span>Real-Time Strategy</span><span>Card Games</span><span>Educational</span><span>Live Operations</span>
+  <section class="part" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="jobs">
+        <article class="job">
+          <div><h3>Zynga</h3><p class="role">Senior Game Designer</p><p class="when">Nov 2025 to present</p><p class="role">Game Designer</p><p class="when">Oct 2021 to Nov 2025</p></div>
+          <div>
+            <ul>
+              <li>Designed features and slot machines for major titles under a globally recognized IP.</li>
+              <li>Owned end-to-end design, from market research and early concept testing to documentation and implementation.</li>
+              <li>Used rapid prototyping to test risky mechanics early.</li>
+              <li>Worked between design, product and LiveOps, using player metrics to shape features for engagement, retention and monetization.</li>
+            </ul>
+            <div class="made" data-studio="Zynga"></div>
+          </div>
+        </article>
+        <article class="job">
+          <div><h3>Nukebox Studios</h3><p class="role">Game Designer / UX Designer</p><p class="when">Oct 2020 to Sep 2021</p></div>
+          <div>
+            <ul>
+              <li>Designed features, UX flows and levels for a match-3 puzzle game, using metrics to smooth level progression.</li>
+              <li>Built and optimized LiveOps event content that improved player retention.</li>
+              <li>Aligned gameplay with monetization strategy across teams.</li>
+            </ul>
+            <div class="made" data-studio="Nukebox Studios"></div>
+          </div>
+        </article>
+        <article class="job">
+          <div><h3>Juego Studio</h3><p class="role">Game Designer / UX Designer</p><p class="when">Feb 2018 to Oct 2020</p><p class="role">Trainee Game Designer</p><p class="when">Aug 2017 to Jan 2018</p></div>
+          <div>
+            <ul>
+              <li>Designed mechanics and experiences for mobile, AR, VR and web games.</li>
+              <li>Produced wireframes, user flows and design docs for client projects.</li>
+              <li>Managed junior designers and owned quality control against user needs.</li>
+            </ul>
+            <div class="made" data-studio="Juego Studio"></div>
+          </div>
+        </article>
+        <article class="job">
+          <div><h3>Spin Technologies</h3><p class="role">UX Design Intern</p><p class="when">Feb 2017 to Jul 2017</p></div>
+          <ul><li>Designed the full UX flow for a vehicle dealership management system.</li></ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section id="work">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">Selected work</div>
-        <h2 class="sec-title">Projects across genres</h2>
-      </div>
-      <p class="sec-note">Tap any tile for the full breakdown — description, screenshots and video. Range is the point.</p>
+  <section class="part" id="ai">
+    <div class="wrap">
+      <h2>Working with AI</h2>
+      <p class="lead">I plan to keep making games, using AI at every step to explore and build faster. The design decisions stay mine.</p>
+      <table>
+        <thead><tr><th scope="col">Step</th><th scope="col">AI helps me</th><th scope="col">I decide</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Idea</th><td data-l="AI helps me">Explore many directions quickly</td><td data-l="I decide">Which one is worth a player's time</td></tr>
+          <tr><th scope="row">Prototype</th><td data-l="AI helps me">Get something playable early</td><td data-l="I decide">Whether the core loop is fun</td></tr>
+          <tr><th scope="row">Content</th><td data-l="AI helps me">Draft levels, art and sound</td><td data-l="I decide">What fits the game and what gets cut</td></tr>
+          <tr><th scope="row">Balance</th><td data-l="AI helps me">Simulate and compare versions</td><td data-l="I decide">How it should feel to play</td></tr>
+        </tbody>
+      </table>
     </div>
-
-    <div class="filters reveal" id="filters"></div>
-    <div class="grid" id="grid"></div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">Career</div>
-        <h2 class="sec-title">Where I've built</h2>
-      </div>
-    </div>
-    <div class="timeline reveal">
-      <div class="job">
-        <div class="when">Oct 2021 — Present<span class="dur">4.5 years</span></div>
+  <section class="part" id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="cols">
         <div>
-          <h3>Zynga</h3>
-          <div class="role">Game Designer</div>
-          <ul>
-            <li>Designed features and slot machines for major titles under a globally recognized IP.</li>
-            <li>Owned end-to-end design: ideation, market research, documentation and implementation.</li>
-            <li>Partnered with cross-functional teams on features that lifted monetization, retention and engagement.</li>
-          </ul>
+          <!-- To add your photo: put it in the images folder as samuel.jpg, then remove the arrows around the next line.
+          <img class="photo" src="images/samuel.jpg" alt="Samuel Parera" />
+          -->
+          <p>Game design has been my passion since I was first introduced to game creation in the 5th grade. I initially took a different path, then seized my first chance to enter the industry, and I've thrived in it ever since.</p>
+          <p>I bring a creative mindset, analytical thinking, and hands-on experience across mobile, AR/VR and web. Off the clock you'll find me playing badminton, cooking, making arts &amp; crafts, or lost in music.</p>
         </div>
-      </div>
-      <div class="job">
-        <div class="when">Oct 2020 — Sep 2021<span class="dur">1 year</span></div>
+        <div class="sheet">
         <div>
-          <h3>Nukebox Studio</h3>
-          <div class="role">Game Designer / UX Designer</div>
-          <ul>
-            <li>Designed features, UX flows and levels for a match-3 puzzle game.</li>
-            <li>Built and optimized LiveOps event content that improved player retention.</li>
-            <li>Aligned gameplay with monetization strategy across teams.</li>
-          </ul>
+          <h3>Skills</h3>
+          <p>Game design, UX design, systems and economy, prototyping, wireframing, live operations, documentation and presentation.</p>
         </div>
-      </div>
-      <div class="job">
-        <div class="when">Aug 2017 — Oct 2020<span class="dur">3 yrs 3 mos</span></div>
         <div>
-          <h3>Juego Studio</h3>
-          <div class="role">Game Designer / UX Designer</div>
-          <ul>
-            <li>Designed mechanics and experiences for mobile, AR, VR and web games.</li>
-            <li>Produced wireframes, user flows and design docs for client projects.</li>
-            <li>Managed junior designers and owned quality control against user needs.</li>
-          </ul>
+          <h3>Tools</h3>
+          <dl>
+            <div><dt>Prototyping</dt><dd>Adobe XD</dd></div>
+            <div><dt>Flowcharts</dt><dd>Draw.io</dd></div>
+            <div><dt>System design</dt><dd>Google Sheets</dd></div>
+            <div><dt>Documentation</dt><dd>Google Docs</dd></div>
+            <div><dt>Audio editing</dt><dd>Audacity</dd></div>
+          </dl>
         </div>
-      </div>
-      <div class="job">
-        <div class="when">Jan 2017 — Jul 2017<span class="dur">6 months</span></div>
         <div>
-          <h3>Spin Technologies</h3>
-          <div class="role">UX Design Intern</div>
-          <ul>
-            <li>Designed the full UX flow for a vehicle dealership management system.</li>
-          </ul>
+          <h3>Awards</h3>
+          <dl>
+            <div><dt>Juego Studio, 2019</dt><dd>Project Excellence Award</dd></div>
+            <div><dt>Mapping Oman for HERE Maps, 2013</dt><dd>Nokia Contributors Award</dd></div>
+            <div><dt>Inter-college, during my master's</dt><dd>IT Quiz Champion ×4</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Education, courses and languages</h3>
+          <dl>
+            <div><dt>Master's</dt><dd>MCA, VTU</dd></div>
+            <div><dt>Bachelor's</dt><dd>BCA, BIT, Muscat</dd></div>
+            <div><dt>LinkedIn Learning, 2020</dt><dd>Game Design Foundations 1 and 2, Gamification of Learning, Storytelling for Designers</dd></div>
+            <div><dt>Languages</dt><dd>English, Hindi</dd></div>
+          </dl>
+        </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS + TOOLS -->
-  <section id="skills">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">Toolkit</div>
-        <h2 class="sec-title">Skills &amp; tools</h2>
-      </div>
-    </div>
-    <div class="two-col reveal">
-      <div class="box">
-        <h3>What I do</h3>
-        <div class="tags">
-          <span class="tag">Game Design</span>
-          <span class="tag">UX Design</span>
-          <span class="tag">Prototyping</span>
-          <span class="tag">Wireframing</span>
-          <span class="tag">Live Operations</span>
-          <span class="tag">Documentation</span>
-          <span class="tag">Presentation</span>
-          <span class="tag">Systems &amp; Economy</span>
-        </div>
-      </div>
-      <div class="box">
-        <h3>Tools I use</h3>
-        <div class="tool"><span>Adobe XD</span><span class="use">Prototyping</span></div>
-        <div class="tool"><span>Draw.io</span><span class="use">Flowcharts</span></div>
-        <div class="tool"><span>Google Sheets</span><span class="use">System design</span></div>
-        <div class="tool"><span>Google Docs</span><span class="use">Documentation</span></div>
-        <div class="tool"><span>Audacity</span><span class="use">Audio editing</span></div>
+  <section class="part" id="contact">
+    <div class="wrap">
+      <h2>Let's make something people replay.</h2>
+      <p class="lead">I'm open to game and UX design roles. Email is the fastest way to reach me.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:samy2parera@gmail.com">samy2parera@gmail.com</a>
+        <a class="btn line" href="https://www.linkedin.com/in/samuel-parera-140244aa/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn line" href="tel:+917760230737">+91 77602 30737</a>
       </div>
     </div>
   </section>
-
-  <!-- AWARDS -->
-  <section id="awards">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">Recognition</div>
-        <h2 class="sec-title">Awards</h2>
-      </div>
-    </div>
-    <div class="awards reveal">
-      <div class="award">
-        <div class="yr">2019</div>
-        <h3>Project Excellence Award</h3>
-        <p>Awarded by Juego Studio for outstanding delivery on project excellence.</p>
-      </div>
-      <div class="award">
-        <div class="yr">2013</div>
-        <h3>Nokia Contributors Award</h3>
-        <p>Recognized for mapping Oman and contributing to HERE Maps.</p>
-      </div>
-      <div class="award">
-        <div class="yr">Master's era</div>
-        <h3>IT Quiz Champion ×4</h3>
-        <p>Won roughly four awards in inter-college IT quiz competitions.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">About</div>
-        <h2 class="sec-title">Hi, I'm Samuel</h2>
-      </div>
-    </div>
-    <div class="about-grid reveal">
-      <div class="about-photo">
-        <!-- Replace the src below with your photo, e.g. src="images/samuel.jpg" -->
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239D6BFF'/%3E%3Cstop offset='1' stop-color='%23FF5D8F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='%231C1638'/%3E%3Crect width='400' height='500' fill='url(%23g)' opacity='0.22'/%3E%3Ccircle cx='200' cy='190' r='68' fill='%23F5F1E8' opacity='0.85'/%3E%3Cpath d='M108 418 Q200 300 292 418 Z' fill='%23F5F1E8' opacity='0.85'/%3E%3Ctext x='200' y='470' fill='%23928BB0' font-family='monospace' font-size='15' text-anchor='middle'%3Eadd your photo%3C/text%3E%3C/svg%3E" alt="Samuel Parera" />
-      </div>
-      <div>
-        <p>Game design has been my passion since I was first introduced to game creation in the 5th grade. I initially took a different path, then seized my first chance to enter the industry — and I've thrived in it ever since.</p>
-        <p>My strengths span game design, UX and prototyping. I bring a creative mindset, analytical thinking, and hands-on experience across mobile, AR/VR and web. Off the clock you'll find me playing badminton, cooking, making arts &amp; crafts, or lost in music.</p>
-      </div>
-      <div class="facts">
-        <div class="row"><span class="k">Location</span><span>Bangalore, India</span></div>
-        <div class="row"><span class="k">Experience</span><span>7+ years</span></div>
-        <div class="row"><span class="k">Education</span><span>MCA — VTU</span></div>
-        <div class="row"><span class="k">Also</span><span>BCA — BIT, Muscat</span></div>
-        <div class="row"><span class="k">Languages</span><span>English, Hindi</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-    <div class="eyebrow reveal">Let's make something players love</div>
-    <h2 class="reveal grad-text">Let's talk</h2>
-    <p class="lede reveal">Open to game &amp; UX design roles. The fastest way to reach me is email.</p>
-    <div class="contact-links reveal">
-      <a class="btn btn-primary" href="mailto:samy2parera@gmail.com">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        samy2parera@gmail.com</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/samuel-parera-140244aa/" target="_blank" rel="noopener">
-        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8 8h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49V23H8V8z"/></svg>
-        LinkedIn</a>
-      <a class="btn btn-ghost" href="https://docs.google.com/document/d/1-jYjl4wkxaaGHiRSWDPlHflRekwfAoCp7x9GACY_dAM/preview" target="_blank" rel="noopener">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
-        Résumé</a>
-      <a class="btn btn-ghost" href="tel:+917760230737">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L7.6 9.8a16 16 0 0 0 6 6l1.4-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
-        +91 77602 30737</a>
-    </div>
-  </section>
-
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div class="brand"><span class="dot"></span> Samuel Parera</div>
-    <div class="foot-links">
-      <a href="mailto:samy2parera@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email</a>
-      <a href="https://www.linkedin.com/in/samuel-parera-140244aa/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8 8h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49V23H8V8z"/></svg> LinkedIn</a>
-      <a href="https://docs.google.com/document/d/1-jYjl4wkxaaGHiRSWDPlHflRekwfAoCp7x9GACY_dAM/preview" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg> Résumé</a>
-    </div>
-    <div>Game Designer · Bangalore · © 2026</div>
-  </div>
-</footer>
-
-<!-- OVERLAY (populated by JS) -->
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal" id="modal"></div>
-</div>
+<footer><div class="wrap">© 2026 Samuel Parera. Game artwork, names and trademarks belong to their respective owners and are shown to illustrate work I contributed to.</div></footer>
 
 <script>
   /* =========================================================
-     PROJECT DATA — this is the only part you edit to add media.
+     PROJECT DATA. This is the only part you edit to add media.
 
-     For each project:
-       description : the full write-up shown in the overlay.
-
-       media : ONE ordered carousel list mixing images and videos.
-               Order matters — slides appear in the order you list them.
-               An image slide:  { type:"image", src:"images/duck-1.png" }
-               A video slide:   { type:"video", id:"dQw4w9WgXcQ", label:"Gameplay" }
-                                 ("id" is the code after  watch?v=  in a YouTube URL;
-                                  the thumbnail + click-to-play are made for you.)
-               Mix freely, e.g.
-                 media:[
-                   { type:"image", src:"images/oz-1.png" },
-                   { type:"video", id:"abc123", label:"Trailer" },
-                   { type:"image", src:"images/oz-2.png" }
-                 ]
-
-               EMPTY GAME → two choices:
-                 media:[]    -> shows a branded placeholder slide (default)
-                 media:null  -> hides the carousel entirely for that game
-
-       links : external buttons, e.g. [{ label:"Play game", url:"https://..." }]
-               leave url:"" and the button is hidden.
+     bg    : the background colour while this game is on screen.
+     media : images and videos. The first one is shown large.
+             Image:  { type:"image", src:"images/duck-1.png", alt:"What it shows" }
+             Video:  { type:"video", id:"dQw4w9WgXcQ", label:"trailer", poster:"images/x.jpg" }
+                     ("id" is the code after  watch?v=  in a YouTube URL;
+                      "poster" is optional)
+             Leave it as [] to show the line drawing named in "sym".
+     links : buttons, e.g. [{ label:"Play game", url:"https://..." }]
+     did   : what you worked on, in a few words each.
      ========================================================= */
   const projects = [
     {
-      title:"Wizard of Oz Slots", type:"Slots", studio:"Zynga", ip:true,
-      blurb:"Designed multiple slot machines and unique mechanics for the official Wizard of Oz IP.",
-      description:"Designed multiple slot machines and unique game mechanics for Zynga's official Wizard of Oz IP. Work spanned reel math and feature design through documentation and live implementation, always focused on monetization, retention, and keeping the fantasy of the IP alive across every spin.",
+      id:"room-flip", sym:"room", bg:"#8A1E4F",
+      title:"Room Flip™: Design Dream Home", type:"Match-3", studio:"Nukebox Studios", ip:false,
+      blurb:"Levels and live events for a home-decor puzzler.",
+      description:"Designed level content and features for a match-3 puzzle game wrapped in a builder and home-decor meta layer. Also built and optimized LiveOps event content that measurably improved player retention. The game has passed 1 million downloads on Google Play.",
+      did:["Level design","Feature design","LiveOps events"],
       media:[
-        // { type:"image", src:"images/oz-1.png" },
-        // { type:"video", id:"YOUR_YOUTUBE_ID", label:"Gameplay" },
+        { type:"image", src:"images/room-flip-1.jpg", alt:"Room Flip title art: the designer and her cameraman by a fireplace" },
+        { type:"image", src:"images/room-flip-2.jpg", alt:"A collage of rooms players can design" },
+        { type:"image", src:"images/room-flip-3.jpg", alt:"A dining room before and after renovation" },
+        { type:"video", id:"lvqv3vmu14o", label:"trailer", poster:"images/room-flip-1.jpg" }
       ],
-      links:[ { label:"Play game", url:"" } ]
+      links:[ { label:"Get it on Google Play", url:"https://play.google.com/store/apps/details?id=com.roomflip.home.design.games.decor.decorate.makeover.mansion.style.covet.match3.dressup.fashion" } ]
     },
     {
-      title:"Willy Wonka Vegas Casino Slots", type:"Slots", studio:"Zynga", ip:true,
-      blurb:"Contributed features focused on monetization, engagement and player retention.",
-      description:"Contributed multiple features across this Vegas-style casino title, each targeting monetization, engagement and player retention. Involved end-to-end from ideation and market research through to implementation alongside cross-functional teams.",
-      media:[],
-      links:[ { label:"Play game", url:"" } ]
-    },
-    {
-      title:"Room Flip™: Design Dream Home", type:"Casual", studio:"Nukebox Studio", ip:false,
-      blurb:"Level content and features for a match-3 game with a builder / home-decor meta.",
-      description:"Designed level content and features for a match-3 puzzle game wrapped in a builder and home-decor meta layer. Also built and optimized LiveOps event content that measurably improved player retention.",
-      media:[],
-      links:[ { label:"Play game", url:"" } ]
-    },
-    {
+      id:"duck-on-the-run", sym:"duck", bg:"#0A5C96",
       title:"Duck on the Run", type:"Educational", studio:"Juego Studio", ip:false,
-      blurb:"Gamified math learning for kids in a fun, engaging format.",
-      description:"Duck on the Run turns maths practice into play — to keep their duck running, kids have to solve the problem in front of them, so they're learning actively with no clock pressure. Across 25 levels and 6 mini-games they build shape sense, number recognition, sequencing, problem-solving and the mechanics of core operations, progressing at their own pace. Parents stay in the loop too: set goals, reward achievements, and track progress with clear charts.",
-      media:[],
+      blurb:"Kids solve maths problems to keep a duck running.",
+      description:"Duck on the Run turns maths practice into play. To keep their duck running, kids have to solve the problem in front of them, so they're learning actively with no clock pressure. Across 25 levels and 6 mini-games they build shape sense, number recognition, sequencing, problem-solving and the mechanics of core operations, progressing at their own pace. Parents stay in the loop too: set goals, reward achievements, and track progress with clear charts.",
+      did:[],
+      media:[ { type:"image", src:"images/PortfolioWeb2020_DuckOnRun.avif", alt:"Duck on the Run artwork: the title screen, a shape-sequence level on a beach, a logic board and the game complete screen" } ],
       links:[]
     },
     {
-      title:"Aircraft Deicing Training", type:"VR", studio:"Juego Studio", ip:false,
-      blurb:"Immersive VR training for aircraft ground staff on deicing procedures.",
-      description:"Created an immersive VR training experience teaching aircraft ground staff correct deicing procedures, translating a real-world, safety-critical process into a repeatable, hands-on simulation.",
-      media:[],
-      links:[]
-    },
-    {
-      title:"Strongwatch", type:"VR", studio:"Juego Studio", ip:false,
-      blurb:"VR simulation of a defense surveillance system for operator training.",
-      description:"Simulated an American defense surveillance system in VR to train operators. Designed the interaction model and training loop so operators could learn the system safely before touching live equipment.",
-      media:[],
-      links:[ { label:"More info", url:"" } ]
-    },
-    {
-      title:"AR Pro Pong", type:"AR", studio:"Juego Studio", ip:false,
-      blurb:"An AR beer-pong game built on mobile surface tracking.",
-      description:"Designed an AR beer-pong game using mobile-based surface tracking, mapping a physical party game onto real tabletops through the phone camera.",
-      media:[],
-      links:[ { label:"Watch", url:"" } ]
-    },
-    {
-      title:"Kalutai Card Game", type:"Card", studio:"Personal / Studio", ip:false,
-      blurb:"Mobile take on the classic Donkey card game with online multiplayer.",
-      description:"A mobile version of the classic 'Donkey' card game, featuring online multiplayer and smart AI bots so players always have an opponent.",
-      media:[],
-      links:[]
-    },
-    {
+      id:"story-of-ancients", sym:"castle", bg:"#3D5A14",
       title:"Story of Ancients", type:"RTS", studio:"Juego Studio", ip:false,
-      blurb:"Multiplayer 4X RTS with base-building, alliances and territory wars.",
-      description:"A multiplayer 4X real-time strategy game built around base-building, alliances and territory wars — designing the systems and economy that keep long-form strategy sessions balanced and tense.",
+      blurb:"Bases, alliances and territory wars in a 4X.",
+      description:"A multiplayer 4X real-time strategy game built around base-building, alliances and territory wars. The work was designing the systems and economy that keep long-form strategy sessions balanced and tense.",
+      did:["Systems design","Economy design"],
+      media:[
+        { type:"image", src:"images/story-of-ancients.jpg", alt:"Story of Ancients: a town map, battles and characters" }
+      ],
+      links:[ { label:"More at Juego Studio", url:"https://www.juegostudio.com/portfolio/story-of-ancients" } ]
+    },
+    {
+      id:"wizard-of-oz-slots", sym:"oz", bg:"#0A4F3A",
+      title:"Wizard of Oz Slots", type:"Slots", studio:"Zynga", ip:true,
+      blurb:"Slot machines and new mechanics for the official IP.",
+      description:"Designed multiple slot machines and unique game mechanics for Zynga's official Wizard of Oz IP. Work spanned reel math and feature design through documentation and live implementation, always focused on monetization, retention, and keeping the fantasy of the IP alive across every spin.",
+      did:["Reel math","Feature design","Documentation","Live implementation"],
+      media:[
+        { type:"image", src:"images/oz-1.jpg", alt:"Emerald Blaze slot machine with the Wicked Witch" },
+        { type:"image", src:"images/oz-2.jpg", alt:"Fire and Riches slot machine" },
+        { type:"image", src:"images/oz-3.jpg", alt:"City of Wonder slot machine with the Tin Man" },
+        { type:"video", id:"ni2o0xHTxQY", label:"trailer", poster:"images/oz-trailer.jpg" }
+      ],
+      links:[ { label:"Get it on Google Play", url:"https://play.google.com/store/apps/details?id=com.zynga.wizardofoz" } ]
+    },
+    {
+      id:"ar-pro-pong", sym:"pong", bg:"#B3261E",
+      title:"AR Pro Pong", type:"AR", studio:"Juego Studio", ip:false,
+      blurb:"Beer pong on any real table, through your phone.",
+      description:"Designed an AR beer-pong game using mobile-based surface tracking, mapping a physical party game onto real tabletops through the phone camera.",
+      did:[],
+      media:[ { type:"video", id:"M9SCaS6Uld0", label:"gameplay by AR Critic", poster:"images/ar-pro-pong.jpg" } ],
+      links:[]
+    },
+    {
+      id:"strongwatch", sym:"radar", bg:"#84480F",
+      title:"Strongwatch", type:"VR", studio:"Juego Studio", ip:false,
+      blurb:"Operator training for a surveillance system.",
+      description:"Simulated an American defense surveillance system in VR to train operators. Designed the interaction model and training loop so operators could learn the system safely before touching live equipment.",
+      did:["Interaction model","Training loop"],
+      media:[
+        { type:"image", src:"images/strongwatch.webp", alt:"Strongwatch: surveillance trucks and the operator controls in VR" }
+      ],
+      links:[ { label:"More at Juego Studio", url:"https://www.juegostudio.com/portfolio/strong-watch" } ]
+    },
+    {
+      id:"willy-wonka-slots", sym:"wonka", bg:"#5A2183",
+      title:"Willy Wonka Vegas Casino Slots", type:"Slots", studio:"Zynga", ip:true,
+      blurb:"Features aimed at engagement and retention.",
+      description:"Contributed multiple features across this Vegas-style casino title, each targeting monetization, engagement and player retention. Involved end-to-end from ideation and market research through to implementation alongside cross-functional teams.",
+      did:["Ideation","Market research","Feature design","Implementation"],
+      media:[
+        { type:"image", src:"images/wonka-1.jpg", alt:"Willy Wonka slot machine art" },
+        { type:"image", src:"images/wonka-2.jpg", alt:"A Grand prize board with an Oompa Loompa" },
+        { type:"image", src:"images/wonka-3.jpg", alt:"Several Willy Wonka slot machines" },
+        { type:"video", id:"8JNSayjJI6o", label:"trailer", poster:"images/wonka-trailer.jpg" }
+      ],
+      links:[ { label:"Get it on Google Play", url:"https://play.google.com/store/apps/details?id=com.zynga.wonka" } ]
+    },
+    {
+      id:"aircraft-deicing", sym:"ice", bg:"#0F6070",
+      title:"Aircraft Deicing Training", type:"VR", studio:"Juego Studio", ip:false,
+      blurb:"Ground crews practise a safety-critical job in VR.",
+      description:"Created an immersive VR training experience teaching aircraft ground staff correct deicing procedures, translating a real-world, safety-critical process into a repeatable, hands-on simulation.",
+      did:[],
+      media:[],
+      links:[]
+    },
+    {
+      id:"kalutai", sym:"cards", bg:"#22335C",
+      title:"Kalutai Card Game", type:"Card", studio:"Personal / Studio", ip:false,
+      blurb:"The classic Donkey card game, online.",
+      description:"A mobile version of the classic 'Donkey' card game, featuring online multiplayer and smart AI bots so players always have an opponent.",
+      did:[],
       media:[],
       links:[]
     }
   ];
-  const featured = new Set(["Wizard of Oz Slots","Willy Wonka Vegas Casino Slots"]);
 
-  /* branded gradient placeholder so the gallery looks complete before real screenshots exist */
-  function placeholder(title){
-    const t = title.replace(/[<&]/g,"").slice(0,26);
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'>
-      <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0' stop-color='%239D6BFF'/><stop offset='1' stop-color='%23FF5D8F'/></linearGradient></defs>
-      <rect width='640' height='400' fill='%231C1638'/>
-      <rect width='640' height='400' fill='url(%23g)' opacity='0.18'/>
-      <text x='50%25' y='52%25' fill='%23F5F1E8' opacity='0.75' font-family='monospace' font-size='22' text-anchor='middle'>${t}</text>
-      <text x='50%25' y='63%25' fill='%23928BB0' font-family='monospace' font-size='12' text-anchor='middle'>screenshot placeholder</text>
-    </svg>`;
-    return "data:image/svg+xml," + encodeURIComponent(svg).replace(/'/g,"%27");
+  /* pictures drifting past at the top of the page, in two columns */
+  const wall = [
+    ["images/room-flip-1.jpg","images/PortfolioWeb2020_DuckOnRun.avif","images/oz-1.jpg","images/story-of-ancients.jpg"],
+    ["images/wonka-1.jpg","images/ar-pro-pong.jpg","images/room-flip-3.jpg","images/strongwatch.webp"]
+  ];
+
+  const $ = id => document.getElementById(id);
+  $("wall").innerHTML = `<div class="tilt">${wall.map(c=>`<div class="col">${[...c,...c].map(s=>`<img src="${s}" alt="" />`).join("")}</div>`).join("")}</div>`;
+  $("pause").onclick = e => { e.target.textContent = $("wall").classList.toggle("still") ? "Play motion" : "Pause motion"; };
+
+  const poster = m => m.type==="video" ? (m.poster || `https://i.ytimg.com/vi/${m.id}/maxresdefault.jpg`) : m.src;
+  function frame(p,k){
+    const m = p.media[k];
+    if(!m) return `<div class="frame art draw"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-${p.sym}"/></svg></div>`;
+    return m.type==="video"
+      ? `<button class="frame" type="button" data-video="${m.id}" data-label="${p.title} ${m.label}"><img src="${poster(m)}" alt="" /><span class="play">Play ${m.label}</span></button>`
+      : `<div class="frame"><img src="${m.src}" alt="${m.alt}" /></div>`;
   }
-
-  const grid = document.getElementById("grid");
-  const filtersEl = document.getElementById("filters");
-  const overlay = document.getElementById("overlay");
-  const modal = document.getElementById("modal");
-  const types = ["All", ...Array.from(new Set(projects.map(p=>p.type)))];
-  let lastFocused = null;
-  let activeCarousel = null;
-
-  function renderChips(active){
-    filtersEl.innerHTML = types.map(t=>
-      `<button class="chip ${t===active?'active':''}" data-type="${t}">${t}</button>`).join("");
-    filtersEl.querySelectorAll(".chip").forEach(c=>{
-      c.addEventListener("click", ()=>{ renderChips(c.dataset.type); renderGrid(c.dataset.type); });
-    });
-  }
-
-  function renderGrid(filter){
-    grid.innerHTML = projects.map((p,i)=>{
-      const show = (filter==="All"||filter===p.type);
-      const feat = featured.has(p.title) ? " feat" : "";
-      const ip = p.ip ? `<span class="ip-badge">OFFICIAL IP</span>` : "";
-      const mediaCount = Array.isArray(p.media) ? p.media.length : 0;
-      const count = mediaCount ? `<span class="count">${mediaCount} media</span>` : "";
-      return `<article class="card${feat}${show?'':' hide'}" role="button" tabindex="0"
-                data-index="${i}" aria-label="Open details for ${p.title}">
-        ${ip}
-        <div class="meta-row"><span class="genre">${p.type}</span>${count}</div>
-        <h3>${p.title}</h3>
-        <div class="studio">${p.studio}</div>
-        <p>${p.blurb}</p>
-        <span class="open-hint">View details <span class="arrow">→</span></span>
-      </article>`;
-    }).join("");
-
-    grid.querySelectorAll(".card").forEach(card=>{
-      card.addEventListener("click", ()=>openModal(+card.dataset.index, card));
-      card.addEventListener("keydown", (e)=>{
-        if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openModal(+card.dataset.index, card); }
-      });
-    });
-  }
-
-  /* thumbnail markup for a YouTube slide (used on load + after a video is closed) */
-  function ytThumb(id,label){
-    return `<img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="${label||'Gameplay'} video thumbnail" loading="lazy" />
-      <button class="play-btn" tabindex="-1" aria-hidden="true">▶</button>
-      ${label?`<span class="vlabel">${label}</span>`:''}`;
-  }
-
-  /* build the mixed image + video carousel for one project */
-  function buildMedia(p){
-    if(p.media === null) return "";                    // media:null -> no carousel at all
-    const items = (Array.isArray(p.media) && p.media.length)
-      ? p.media
-      : [{ type:"image", src:placeholder(p.title), placeholder:true }];   // empty -> placeholder slide
-
-    const slides = items.map((m,idx)=>{
-      if(m.type==="video"){
-        return `<div class="slide video" data-id="${m.id}" data-label="${m.label||''}"
-                  role="button" tabindex="0" aria-label="Play ${m.label||'video'}">${ytThumb(m.id,m.label)}</div>`;
-      }
-      if(m.placeholder){
-        return `<div class="slide is-placeholder"><img src="${m.src}" alt="${p.title} preview" /></div>`;
-      }
-      return `<div class="slide image">
-                <img class="bg" src="${m.src}" alt="" aria-hidden="true" />
-                <img class="fg" src="${m.src}" alt="${p.title} screenshot ${idx+1}" loading="lazy" /></div>`;
-    }).join("");
-
-    const multi = items.length>1;
-    const arrows = multi
-      ? `<button class="car-btn prev" aria-label="Previous slide">‹</button>
-         <button class="car-btn next" aria-label="Next slide">›</button>` : "";
-    const dots = multi
-      ? `<div class="car-dots">${items.map((_,i)=>`<button aria-label="Go to slide ${i+1}"></button>`).join("")}</div>` : "";
-
-    return `<p class="block-label">Media</p>
-      <div class="carousel">
-        <div class="car-window"><div class="car-track">${slides}</div>${arrows}</div>
-        ${dots}
-      </div>`;
-  }
-
-  /* wire up the carousel that was just injected into the modal */
-  function initCarousel(){
-    const car = modal.querySelector(".carousel");
-    if(!car) return null;
-    const track = car.querySelector(".car-track");
-    const slides = Array.from(car.querySelectorAll(".slide"));
-    const dots = Array.from(car.querySelectorAll(".car-dots button"));
-    let i = 0;
-
-    // using onclick (not addEventListener) so re-wiring after a reset never stacks handlers
-    function wirePlay(slide){
-      if(!slide.classList.contains("video")) return;
-      const play = ()=>{
-        slide.classList.add("playing");
-        slide.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${slide.dataset.id}?autoplay=1"
-          title="${slide.dataset.label||'Gameplay'} video" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-      };
-      slide.onclick = play;
-      slide.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); play(); } };
-    }
-    slides.forEach(wirePlay);
-
-    function stopVideos(){                               // stop playback when navigating away
-      car.querySelectorAll(".slide.video.playing").forEach(s=>{
-        s.classList.remove("playing");
-        s.innerHTML = ytThumb(s.dataset.id, s.dataset.label);
-        wirePlay(s);
-      });
-    }
-    function go(n){
-      i = (n + slides.length) % slides.length;
-      stopVideos();
-      track.style.transform = `translateX(${-i*100}%)`;
-      dots.forEach((d,di)=>d.classList.toggle("active", di===i));
-    }
-
-    const prevBtn = car.querySelector(".car-btn.prev");
-    const nextBtn = car.querySelector(".car-btn.next");
-    if(prevBtn) prevBtn.onclick = ()=>go(i-1);
-    if(nextBtn) nextBtn.onclick = ()=>go(i+1);
-    dots.forEach((d,di)=>d.onclick = ()=>go(di));
-
-    // touch swipe
-    let sx=null;
-    const win = car.querySelector(".car-window");
-    win.addEventListener("touchstart", e=>{ sx=e.touches[0].clientX; }, {passive:true});
-    win.addEventListener("touchend", e=>{
-      if(sx===null) return;
-      const dx = e.changedTouches[0].clientX - sx;
-      if(Math.abs(dx)>40) go(dx<0 ? i+1 : i-1);
-      sx=null;
-    });
-
-    go(0);
-    return { prev:()=>go(i-1), next:()=>go(i+1) };
-  }
-
-  function openModal(index, trigger){
-    const p = projects[index];
-    lastFocused = trigger || document.activeElement;
-
-    const mediaHTML = buildMedia(p);
-
-    const activeLinks = (p.links||[]).filter(l=>l.url);
-    const linksHTML = activeLinks.length ? `
-      <div class="modal-links">
-        ${activeLinks.map(l=>`<a class="btn btn-primary" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}
-      </div>` : `<p class="empty-note">Playable link coming soon.</p>`;
-
-    modal.innerHTML = `
-      <div class="modal-head">
-        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-        <span class="genre">${p.type}</span>${p.ip?'<span class="ip-tag">OFFICIAL IP</span>':''}
-        <h2 id="modalTitle">${p.title}</h2>
-        <div class="studio">${p.studio}</div>
-      </div>
-      <div class="modal-body">
-        <p class="desc">${p.description}</p>
-        ${mediaHTML}
-        ${linksHTML}
-      </div>`;
-
-    activeCarousel = initCarousel();
-
-    overlay.classList.add("open");
-    document.body.classList.add("locked");
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    document.getElementById("modalClose").focus();
-  }
-
-  function closeModal(){
-    overlay.classList.remove("open");
-    document.body.classList.remove("locked");
-    modal.innerHTML = "";
-    activeCarousel = null;
-    if(lastFocused) lastFocused.focus();
-  }
-
-  // close on backdrop click + Escape
-  overlay.addEventListener("click", e=>{ if(e.target===overlay) closeModal(); });
-  document.addEventListener("keydown", e=>{
-    if(!overlay.classList.contains("open")) return;
-    if(e.key==="Escape") closeModal();
-    if(activeCarousel && e.key==="ArrowLeft") activeCarousel.prev();
-    if(activeCarousel && e.key==="ArrowRight") activeCarousel.next();
+  $("index").innerHTML = projects.map(p=>`<a href="#${p.id}">${p.title.split("™")[0]}</a>`).join("");
+  $("games").innerHTML = projects.map((p,i)=>{
+    const links = p.links.map(l=>`<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("");
+    const side = (p.did.length?`<strong>What I worked on</strong><p>${p.did.join(", ")}</p>`:"")+links;
+    return `<article class="game" id="${p.id}" data-i="${i}">
+      <h2>${p.title}</h2>
+      <p class="kind">${p.type}, ${p.studio}</p>
+      <div class="big">${frame(p,0)}</div>
+      ${p.media.length>1?`<div class="thumbs">${p.media.map((m,k)=>`<button type="button"${m.type==="video"?' class="v"':""} data-pick="${k}" aria-pressed="${!k}" aria-label="${m.type==="video"?"Show the "+m.label:"Show picture "+(k+1)}"><img src="${poster(m)}" alt="" loading="lazy" /></button>`).join("")}</div>`:""}
+      <div class="info"><p>${p.description}</p>${side?`<div>${side}</div>`:""}</div>
+    </article>`;
+  }).join("");
+  document.querySelectorAll(".made").forEach(el=>{
+    el.innerHTML = "Games: " + projects.filter(p=>p.studio===el.dataset.studio).map(p=>`<a href="#${p.id}">${p.title}</a>`).join(", ");
   });
 
-  renderChips("All");
-  renderGrid("All");
+  /* swap the large picture, or start a video */
+  $("games").addEventListener("click",e=>{
+    const pick = e.target.closest("[data-pick]"), v = e.target.closest("[data-video]");
+    if(pick){
+      const g = pick.closest(".game");
+      g.querySelector(".big").innerHTML = frame(projects[g.dataset.i],+pick.dataset.pick);
+      g.querySelectorAll("[data-pick]").forEach(b=>b.setAttribute("aria-pressed",b===pick));
+    }else if(v){
+      const box = document.createElement("div");
+      box.className = "frame";
+      box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.video}?autoplay=1" title="${v.dataset.label}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      v.replaceWith(box);
+    }
+  });
 
-  /* ---------- scroll reveal ---------- */
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold:0.12 });
-  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  /* colour the page to match the game on screen */
+  const names = [...$("index").children];
+  function show(i){
+    document.documentElement.style.setProperty("--game",projects[i].bg);
+    names.forEach((a,k)=>k===i?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));
+    const bar = $("index");
+    if(bar.scrollWidth>bar.clientWidth) bar.scrollTo({left:names[i].offsetLeft-20});
+  }
+  show(0);
+  const games = [...document.querySelectorAll(".game")];
+  let current = 0;
+  function track(){
+    const line = innerHeight*.45;
+    let i = games.findIndex(g=>g.getBoundingClientRect().bottom>line);
+    if(i<0) i = games.length-1;
+    if(i!==current) show(current=i);
+  }
+  addEventListener("scroll",track,{passive:true});
+  addEventListener("resize",track);
+  addEventListener("load",track);
+
+  /* links to one game, such as /#room-flip */
+  if(location.hash.length>1){ const t=$(location.hash.slice(1)); if(t) t.scrollIntoView(); }
 </script>
 </body>
 </html>
