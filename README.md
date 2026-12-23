@@ -8,6 +8,7 @@ Game designer in Bangalore, India, with 9+ years across match-3, strategy, card,
 
 | Project | Type | Studio | Summary |
 |---|---|---|---|
+| Dustwake | Adventure | Personal project | Top-down 3D browser game about armed sand ships, with turn-based battles |
 | Room Flip™: Design Dream Home | Match-3 | Nukebox Studios | Level content and features for a match-3 game with a home-decor meta |
 | Duck on the Run | Educational | Juego Studio | Gamified math learning for kids |
 | Story of Ancients | RTS | Juego Studio | Multiplayer 4X strategy with base-building, alliances and territory wars |

@@ -24,7 +24,7 @@
     --ink:#15172B;
     --soft:#565A73;
     --line:#DCDEE9;
-    --game:#8A1E4F;      /* changes to match the game on screen */
+    --game:#7C2D12;      /* changes to match the game on screen */
     --pad:clamp(20px,4.5vw,64px);
     color-scheme:light;
   }
@@ -370,6 +370,20 @@
      ========================================================= */
   const projects = [
     {
+      id:"dustwake", sym:"cards", bg:"#7C2D12",
+      title:"Dustwake", type:"Adventure", studio:"Personal project", ip:false,
+      blurb:"Armed sand ships in a desert that has run dry.",
+      description:"A top-down 3D adventure for the browser. You captain an armed sand ship in a desert that has run dry, hunting raiders and finding out who really took the water. Pick one of five starter ships, sail between three cities, and choose your fights: battles are turn-based duels where every ship carries its reels on deck, and each winning line damages the enemy. Beaten raiders drop scrap to buy bigger ships.",
+      did:[],
+      media:[
+        { type:"image", src:"images/dustwake-1.jpg", alt:"The Cinder, a six-wheeled sand ship with red sails, in the city of Saltspire" },
+        { type:"image", src:"images/dustwake-2.jpg", alt:"A battle seen from above: two ships side by side with symbol reels on their decks" },
+        { type:"image", src:"images/dustwake-3.jpg", alt:"Closing in on a raider in the Red Canyons" },
+        { type:"image", src:"images/dustwake-4.jpg", alt:"Choosing one of five starter ships" }
+      ],
+      links:[]
+    },
+    {
       id:"room-flip", sym:"room", bg:"#8A1E4F",
       title:"Room Flip™: Design Dream Home", type:"Match-3", studio:"Nukebox Studios", ip:false,
       blurb:"Levels and live events for a home-decor puzzler.",
@@ -474,7 +488,7 @@
   /* pictures drifting past at the top of the page, in two columns */
   const wall = [
     ["images/room-flip-1.jpg","images/PortfolioWeb2020_DuckOnRun.avif","images/oz-1.jpg","images/story-of-ancients.jpg"],
-    ["images/wonka-1.jpg","images/ar-pro-pong.jpg","images/room-flip-3.jpg","images/strongwatch.webp"]
+    ["images/dustwake-1.jpg","images/wonka-1.jpg","images/ar-pro-pong.jpg","images/room-flip-3.jpg","images/strongwatch.webp"]
   ];
 
   const $ = id => document.getElementById(id);
