@@ -45,12 +45,26 @@
   .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 
   /* ---------- top bar ---------- */
-  header{background:var(--blue);color:#fff}
+  header{position:relative;z-index:6;background:var(--blue);color:#fff}
   header .wrap{display:flex;align-items:center;gap:28px;min-height:84px}
   header .name{font-weight:800;font-stretch:125%;text-decoration:none;margin-right:auto;white-space:nowrap}
   header nav{display:flex;gap:26px}
   header nav a{text-decoration:none;font-weight:600;padding:8px 0}
   header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+  .menu{display:none;width:48px;height:48px;border-radius:10px;box-shadow:inset 0 0 0 2px currentColor;place-items:center}
+  .menu svg{width:24px;height:24px;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+  .menu path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
+  .menu[aria-expanded=true] path:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .menu[aria-expanded=true] path:nth-child(2){opacity:0}
+  .menu[aria-expanded=true] path:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* ---------- back to top ---------- */
+  .up{position:fixed;right:20px;bottom:20px;z-index:5;display:grid;place-items:center;width:50px;height:50px;border-radius:12px;background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+  .up.on{opacity:1;visibility:visible;transform:none}
+  .up:hover{background:#2C3050}
+  .up:focus-visible{outline-offset:5px;outline-color:var(--blue)}
+  .up svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
   /* ---------- opening ---------- */
   .open{position:relative;background:var(--blue);color:#fff;overflow:hidden}
@@ -139,7 +153,12 @@
   footer .wrap{padding-block:26px 40px;border-top:0}
 
   @media(max-width:900px){
-    header nav{display:none}
+    header .wrap{gap:12px}
+    .menu{display:grid}
+    header nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:8px var(--pad) 20px;background:var(--ink)}
+    header nav.on{display:flex}
+    header nav a{padding:15px 0;font-size:1.1875rem;border-bottom:1px solid #434763}
+    header nav a:last-child{border:0}
     .open .wrap{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;min-height:0;gap:36px}
     .say{padding:36px 0 0}
     .wall{height:340px;margin-left:calc(var(--pad)*-1)}
@@ -160,6 +179,11 @@
     tr{display:grid;padding:16px 0;border-top:1px solid #434763}
     th,td,tbody th{border:0;padding:2px 0;width:auto}
     td::before{content:attr(data-l) ": ";color:#B9BDD8}
+  }
+  @media(max-width:370px){
+    header .wrap{gap:8px}
+    header .name{white-space:normal;line-height:1.15}
+    header .btn{padding:10px 14px}
   }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -194,7 +218,7 @@
 <header>
   <div class="wrap">
     <a class="name" href="#top">Samuel Parera</a>
-    <nav aria-label="Main">
+    <nav id="nav" aria-label="Main">
       <a href="#work">Games</a>
       <a href="#experience">Experience</a>
       <a href="#ai">Working with AI</a>
@@ -202,6 +226,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn" href="https://docs.google.com/document/d/1-jYjl4wkxaaGHiRSWDPlHflRekwfAoCp7x9GACY_dAM/preview" target="_blank" rel="noopener">Résumé</a>
+    <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></button>
   </div>
 </header>
 
@@ -351,6 +376,8 @@
     </div>
   </section>
 </main>
+
+<button class="up" id="up" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
 
 <footer><div class="wrap">© 2026 Samuel Parera. Game artwork, names and trademarks belong to their respective owners and are shown to illustrate work I contributed to.</div></footer>
 
@@ -554,6 +581,19 @@
   addEventListener("scroll",track,{passive:true});
   addEventListener("resize",track);
   addEventListener("load",track);
+
+  /* phone menu */
+  const menu = $("menu"), nav = $("nav");
+  const setMenu = on => { nav.classList.toggle("on",on); menu.setAttribute("aria-expanded",on); };
+  menu.addEventListener("click",()=>setMenu(!nav.classList.contains("on")));
+  document.addEventListener("click",e=>{ if(e.target.closest("#nav a") || !e.target.closest("header")) setMenu(false); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape" && nav.classList.contains("on")){ setMenu(false); menu.focus(); } });
+
+  /* back to top */
+  const toggleUp = () => $("up").classList.toggle("on",scrollY>innerHeight);
+  addEventListener("scroll",toggleUp,{passive:true});
+  $("up").addEventListener("click",()=>{ scrollTo({top:0}); document.querySelector("header .name").focus({preventScroll:true}); });
+  toggleUp();
 
   /* links to one game, such as /#room-flip */
   if(location.hash.length>1){ const t=$(location.hash.slice(1)); if(t) t.scrollIntoView(); }
