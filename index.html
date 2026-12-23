@@ -52,6 +52,17 @@
 
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .scroll-progress{
+    position:fixed;top:0;left:0;width:100%;height:2px;z-index:210;
+    background:var(--grad);transform:scaleX(0);transform-origin:left;
+    pointer-events:none;
+  }
+  .skip-link{
+    position:fixed;top:12px;left:12px;z-index:200;
+    padding:10px 16px;border-radius:9px;background:var(--ink);color:var(--bg);
+    transform:translateY(-160%);transition:transform .2s;
+  }
+  .skip-link:focus{transform:none}
 
   .eyebrow{
     font-family:"Space Mono",monospace;
@@ -70,8 +81,24 @@
   .brand{display:flex;align-items:center;gap:10px;font-family:"Unbounded";font-weight:700;font-size:16px;letter-spacing:0.01em}
   .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px var(--violet)}
   nav{display:flex;align-items:center;gap:26px}
+  .nav-links{display:flex;align-items:center;gap:26px}
   nav a{font-size:14px;color:var(--muted);transition:color .2s}
   nav a:hover{color:var(--ink)}
+  nav a.active{color:var(--ink)}
+  .menu-toggle{
+    display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;
+    background:var(--panel);color:var(--ink);cursor:pointer;
+    align-items:center;justify-content:center;
+  }
+  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{
+    display:block;width:18px;height:2px;background:currentColor;content:"";transition:transform .2s,opacity .2s;
+  }
+  .menu-toggle span{position:relative}
+  .menu-toggle span::before{position:absolute;top:-6px}
+  .menu-toggle span::after{position:absolute;top:6px}
+  .menu-toggle.open span{background:transparent}
+  .menu-toggle.open span::before{top:0;transform:rotate(45deg)}
+  .menu-toggle.open span::after{top:0;transform:rotate(-45deg)}
   .icon{width:19px;height:19px;display:block;flex:none}
   .nav-icons{display:flex;align-items:center;gap:4px}
   .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;color:var(--muted);border:1px solid transparent;transition:all .2s}
@@ -142,6 +169,10 @@
 
   /* ---------- work ---------- */
   .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .filter-count{
+    display:inline-flex;align-items:center;margin-left:auto;padding:8px 2px;
+    font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);
+  }
   .chip{
     font-family:"Space Mono",monospace;font-size:13px;letter-spacing:0.04em;
     padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
@@ -165,6 +196,35 @@
   }
   .card:hover{transform:translateY(-6px);border-color:var(--violet)}
   .card:hover::before{opacity:1}
+  .card-preview{
+    height:128px;margin:-8px -8px 22px;border-radius:13px;
+    display:flex;align-items:flex-end;justify-content:space-between;padding:18px;
+    background:
+      linear-gradient(135deg,rgba(157,107,255,.22),rgba(255,93,143,.12)),
+      repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.035) 12px 13px),
+      var(--panel-2);
+    border:1px solid rgba(255,255,255,.06);
+    overflow:hidden;position:relative;
+  }
+  .card-preview::after{
+    content:"";position:absolute;width:130px;height:130px;border-radius:50%;
+    right:-42px;top:-74px;background:var(--grad);opacity:.18;
+  }
+  .preview-symbol{
+    font-family:"Unbounded";font-size:42px;font-weight:800;line-height:1;
+    color:rgba(245,241,232,.88);position:relative;z-index:1;
+  }
+  .preview-index{
+    font-family:"Space Mono",monospace;font-size:11px;color:rgba(245,241,232,.55);
+    position:relative;z-index:1;
+  }
+  .card-preview.type-slots{background:linear-gradient(135deg,#4e2ca8,#c34086),repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.05) 12px 13px)}
+  .card-preview.type-casual{background:linear-gradient(135deg,#2d5a77,#8c50a5),repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.05) 12px 13px)}
+  .card-preview.type-educational{background:linear-gradient(135deg,#285f50,#a07839),repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.05) 12px 13px)}
+  .card-preview.type-vr{background:linear-gradient(135deg,#2a477b,#7551a8),repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.05) 12px 13px)}
+  .card-preview.type-ar{background:linear-gradient(135deg,#3c5675,#b34f72),repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.05) 12px 13px)}
+  .card-preview.type-card{background:linear-gradient(135deg,#5c3148,#963d62),repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.05) 12px 13px)}
+  .card-preview.type-rts{background:linear-gradient(135deg,#3f5062,#6b433c),repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.05) 12px 13px)}
   .card .genre{
     align-self:flex-start;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:0.12em;
     text-transform:uppercase;padding:5px 11px;border-radius:999px;
@@ -177,10 +237,11 @@
   .card .open-hint .arrow{transition:transform .2s}
   .card:hover .open-hint .arrow{transform:translateX(5px)}
   .feat h3{font-size:clamp(24px,3vw,34px)}
+  .card.feat .card-preview{height:162px}
   .card.hide{display:none}
   .card .meta-row{display:flex;align-items:center;gap:10px;position:relative}
   .card .count{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted)}
-  .ip-badge{position:absolute;top:22px;right:22px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:0.1em;color:var(--gold);border:1px solid rgba(255,197,82,0.4);padding:4px 9px;border-radius:6px}
+  .ip-badge{position:absolute;top:22px;right:22px;z-index:3;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:0.1em;color:var(--gold);border:1px solid rgba(255,197,82,0.4);padding:4px 9px;border-radius:6px}
 
   /* ---------- modal / overlay ---------- */
   .overlay{
@@ -303,6 +364,15 @@
   .foot-links{display:flex;gap:20px}
   .foot-links a{color:var(--muted);transition:color .2s;display:inline-flex;align-items:center;gap:7px}
   .foot-links a:hover{color:var(--violet)}
+  .back-to-top{
+    position:fixed;right:24px;bottom:24px;z-index:60;width:44px;height:44px;
+    border-radius:12px;border:1px solid var(--line);background:rgba(20,16,38,.92);
+    color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;visibility:hidden;
+    transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s;
+  }
+  .back-to-top.show{opacity:1;visibility:visible;transform:none}
+  .back-to-top:hover{border-color:var(--violet);background:var(--panel-2)}
 
   /* ---------- responsive ---------- */
   @media(max-width:900px){
@@ -313,15 +383,27 @@
     .awards{grid-template-columns:1fr}
   }
   @media(max-width:640px){
-    nav > a:not(.status){display:none}
+    .menu-toggle{display:flex}
+    .nav-links{
+      position:absolute;top:64px;left:16px;right:16px;
+      display:none;align-items:stretch;gap:4px;padding:14px;
+      border:1px solid var(--line);border-radius:14px;background:rgba(20,16,38,.98);
+      box-shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+    .nav-links.open{display:flex;flex-direction:column}
+    .nav-links > a:not(.status){display:block;padding:10px 12px;border-radius:8px}
+    .nav-links > a:not(.status):hover{background:var(--panel-2)}
+    .nav-icons{padding:8px 4px 2px;justify-content:flex-start}
     .card,.card.feat{grid-column:span 12}
     .job{grid-template-columns:1fr;gap:10px}
     .two-col{grid-template-columns:1fr}
     .status{display:none}
     .hero{padding:56px 0 40px}
+    .filter-count{width:100%;margin:4px 0 0}
     .car-btn{width:36px;height:36px;font-size:19px}
     .modal-head,.modal-body{padding-left:22px;padding-right:22px}
     .overlay{padding:16px}
+    .back-to-top{right:16px;bottom:16px}
   }
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important;transition:none!important}
@@ -333,33 +415,39 @@
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <header>
   <div class="wrap hud">
     <div class="brand"><span class="dot"></span> Samuel Parera</div>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
-      <div class="nav-icons">
-        <a class="icon-btn" href="mailto:samy2parera@gmail.com" aria-label="Email">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/samuel-parera-140244aa/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8 8h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49V23H8V8z"/></svg>
-        </a>
-        <a class="icon-btn" href="https://docs.google.com/document/d/1-jYjl4wkxaaGHiRSWDPlHflRekwfAoCp7x9GACY_dAM/preview" target="_blank" rel="noopener" aria-label="Résumé">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
-        </a>
-        <a class="icon-btn" href="tel:+917760230737" aria-label="Phone">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L7.6 9.8a16 16 0 0 0 6 6l1.4-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
-        </a>
+    <nav aria-label="Primary navigation">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#about" data-nav="about">About</a>
+        <div class="nav-icons">
+          <a class="icon-btn" href="mailto:samy2parera@gmail.com" aria-label="Email">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/samuel-parera-140244aa/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8 8h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49V23H8V8z"/></svg>
+          </a>
+          <a class="icon-btn" href="https://docs.google.com/document/d/1-jYjl4wkxaaGHiRSWDPlHflRekwfAoCp7x9GACY_dAM/preview" target="_blank" rel="noopener" aria-label="Résumé">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+          </a>
+          <a class="icon-btn" href="tel:+917760230737" aria-label="Phone">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L7.6 9.8a16 16 0 0 0 6 6l1.4-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+          </a>
+        </div>
+        <a class="status" href="#contact"><span class="blink"></span> Open to opportunities</a>
       </div>
-      <a class="status" href="#contact"><span class="blink"></span> Open to opportunities</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
 
   <!-- HERO -->
   <section class="hero">
@@ -535,8 +623,7 @@
     </div>
     <div class="about-grid reveal">
       <div class="about-photo">
-        <!-- Replace the src below with your photo, e.g. src="images/samuel.jpg" -->
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239D6BFF'/%3E%3Cstop offset='1' stop-color='%23FF5D8F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='%231C1638'/%3E%3Crect width='400' height='500' fill='url(%23g)' opacity='0.22'/%3E%3Ccircle cx='200' cy='190' r='68' fill='%23F5F1E8' opacity='0.85'/%3E%3Cpath d='M108 418 Q200 300 292 418 Z' fill='%23F5F1E8' opacity='0.85'/%3E%3Ctext x='200' y='470' fill='%23928BB0' font-family='monospace' font-size='15' text-anchor='middle'%3Eadd your photo%3C/text%3E%3C/svg%3E" alt="Samuel Parera" />
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239D6BFF'/%3E%3Cstop offset='1' stop-color='%23FF5D8F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='%231C1638'/%3E%3Crect width='400' height='500' fill='url(%23g)' opacity='0.22'/%3E%3Ccircle cx='200' cy='196' r='120' fill='none' stroke='%23F5F1E8' stroke-width='2' opacity='0.25'/%3E%3Ccircle cx='200' cy='196' r='86' fill='%23F5F1E8' opacity='0.08'/%3E%3Ctext x='200' y='220' fill='%23F5F1E8' font-family='sans-serif' font-size='82' font-weight='800' text-anchor='middle'%3ESP%3C/text%3E%3Ctext x='200' y='448' fill='%23928BB0' font-family='monospace' font-size='13' letter-spacing='3' text-anchor='middle'%3EGAME DESIGNER%3C/text%3E%3C/svg%3E" alt="Samuel Parera monogram" />
       </div>
       <div>
         <p>Game design has been my passion since I was first introduced to game creation in the 5th grade. I initially took a different path, then seized my first chance to enter the industry — and I've thrived in it ever since.</p>
@@ -587,8 +674,10 @@
   </div>
 </footer>
 
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
 <!-- OVERLAY (populated by JS) -->
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
   <div class="modal" id="modal"></div>
 </div>
 
@@ -648,7 +737,7 @@
       title:"Duck on the Run", type:"Educational", studio:"Juego Studio", ip:false,
       blurb:"Gamified math learning for kids in a fun, engaging format.",
       description:"Duck on the Run turns maths practice into play — to keep their duck running, kids have to solve the problem in front of them, so they're learning actively with no clock pressure. Across 25 levels and 6 mini-games they build shape sense, number recognition, sequencing, problem-solving and the mechanics of core operations, progressing at their own pace. Parents stay in the loop too: set goals, reward achievements, and track progress with clear charts.",
-      media:[],
+      media:[{ type:"image", src:"images/PortfolioWeb2020_DuckOnRun.avif" }],
       links:[]
     },
     {
@@ -708,12 +797,14 @@
   const overlay = document.getElementById("overlay");
   const modal = document.getElementById("modal");
   const types = ["All", ...Array.from(new Set(projects.map(p=>p.type)))];
+  const previewGlyphs = { Slots:"◆", Casual:"⌂", Educational:"△", VR:"◉", AR:"✦", Card:"♠", RTS:"⬡" };
   let lastFocused = null;
   let activeCarousel = null;
 
   function renderChips(active){
     filtersEl.innerHTML = types.map(t=>
-      `<button class="chip ${t===active?'active':''}" data-type="${t}">${t}</button>`).join("");
+      `<button class="chip ${t===active?'active':''}" data-type="${t}" aria-pressed="${t===active}" aria-controls="grid">${t}</button>`).join("")
+      + `<span class="filter-count" id="projectCount" aria-live="polite"></span>`;
     filtersEl.querySelectorAll(".chip").forEach(c=>{
       c.addEventListener("click", ()=>{ renderChips(c.dataset.type); renderGrid(c.dataset.type); });
     });
@@ -726,9 +817,15 @@
       const ip = p.ip ? `<span class="ip-badge">OFFICIAL IP</span>` : "";
       const mediaCount = Array.isArray(p.media) ? p.media.length : 0;
       const count = mediaCount ? `<span class="count">${mediaCount} media</span>` : "";
+      const glyph = previewGlyphs[p.type] || "◆";
+      const typeClass = p.type.toLowerCase().replace(/[^a-z]/g,"");
       return `<article class="card${feat}${show?'':' hide'}" role="button" tabindex="0"
                 data-index="${i}" aria-label="Open details for ${p.title}">
         ${ip}
+        <div class="card-preview type-${typeClass}" aria-hidden="true">
+          <span class="preview-symbol">${glyph}</span>
+          <span class="preview-index">${String(i+1).padStart(2,"0")}</span>
+        </div>
         <div class="meta-row"><span class="genre">${p.type}</span>${count}</div>
         <h3>${p.title}</h3>
         <div class="studio">${p.studio}</div>
@@ -743,6 +840,9 @@
         if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openModal(+card.dataset.index, card); }
       });
     });
+    const visibleCount = grid.querySelectorAll(".card:not(.hide)").length;
+    const projectCount = document.getElementById("projectCount");
+    if(projectCount) projectCount.textContent = `${visibleCount} project${visibleCount===1?"":"s"}`;
   }
 
   /* thumbnail markup for a YouTube slide (used on load + after a video is closed) */
@@ -871,6 +971,7 @@
     activeCarousel = initCarousel();
 
     overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden","false");
     document.body.classList.add("locked");
     document.getElementById("modalClose").addEventListener("click", closeModal);
     document.getElementById("modalClose").focus();
@@ -878,6 +979,7 @@
 
   function closeModal(){
     overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden","true");
     document.body.classList.remove("locked");
     modal.innerHTML = "";
     activeCarousel = null;
@@ -891,16 +993,69 @@
     if(e.key==="Escape") closeModal();
     if(activeCarousel && e.key==="ArrowLeft") activeCarousel.prev();
     if(activeCarousel && e.key==="ArrowRight") activeCarousel.next();
+    if(e.key==="Tab"){
+      const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      if(!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  function setMenu(open){
+    menuToggle.classList.toggle("open",open);
+    navLinks.classList.toggle("open",open);
+    menuToggle.setAttribute("aria-expanded",String(open));
+    menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+  }
+  menuToggle.addEventListener("click", ()=>setMenu(!navLinks.classList.contains("open")));
+  navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click", ()=>setMenu(false)));
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape" && navLinks.classList.contains("open")){
+      setMenu(false);
+      menuToggle.focus();
+    }
   });
 
   renderChips("All");
   renderGrid("All");
+
+  const scrollProgress = document.getElementById("scrollProgress");
+  const backToTop = document.getElementById("backToTop");
+  function updateScrollUI(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? window.scrollY / max : 0;
+    scrollProgress.style.transform = `scaleX(${progress})`;
+    backToTop.classList.toggle("show", window.scrollY > 700);
+  }
+  window.addEventListener("scroll", updateScrollUI, {passive:true});
+  backToTop.addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
+  updateScrollUI();
 
   /* ---------- scroll reveal ---------- */
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold:0.12 });
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  const navObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      document.querySelectorAll("[data-nav]").forEach(link=>{
+        const active = link.dataset.nav===entry.target.id;
+        link.classList.toggle("active",active);
+        if(active) link.setAttribute("aria-current","location");
+        else link.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin:"-35% 0px -55%", threshold:0 });
+  ["work","experience","about"].forEach(id=>{
+    const section = document.getElementById(id);
+    if(section) navObserver.observe(section);
+  });
 </script>
 </body>
 </html>
