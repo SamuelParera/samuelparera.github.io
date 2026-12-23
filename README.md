@@ -1,50 +1,28 @@
 # Samuel Parera — Senior Game Designer
 
-Senior Game Designer focused on creating engaging gameplay, meaningful systems, and player-first experiences. This repository contains my portfolio and resume.
+Game designer in Bangalore, India, with 9+ years across match-3, strategy, card, educational, AR, VR and casino games. Currently at Zynga, and planning to keep making games of my own with the help of AI.
 
-Resume
+**[View the portfolio](https://samuelparera.github.io/)** · [Résumé](https://docs.google.com/document/d/1-jYjl4wkxaaGHiRSWDPlHflRekwfAoCp7x9GACY_dAM/preview) · [LinkedIn](https://www.linkedin.com/in/samuel-parera-140244aa/) · [Email](mailto:samy2parera@gmail.com)
 
-- [View my resume (PDF)](https://github.com/SamuelParera/Portfolio/blob/main/Samuel%20Parera%20-%20Resume.pdf)
+## Selected projects
 
-Skills
+| Project | Type | Studio | Summary |
+|---|---|---|---|
+| Dustwake | Adventure | Personal project | Top-down 3D browser game about armed sand ships, with turn-based battles |
+| Room Flip™: Design Dream Home | Match-3 | Nukebox Studios | Level content and features for a match-3 game with a home-decor meta |
+| Duck on the Run | Educational | Juego Studio | Gamified math learning for kids |
+| Story of Ancients | RTS | Juego Studio | Multiplayer 4X strategy with base-building, alliances and territory wars |
+| Wizard of Oz Slots | Slots | Zynga | Multiple slot machines and unique mechanics for the official Wizard of Oz IP |
+| AR Pro Pong | AR | Juego Studio | Beer-pong game built on mobile surface tracking |
+| Strongwatch | VR | Juego Studio | Simulation of a defense surveillance system for operator training |
+| Willy Wonka Vegas Casino Slots | Slots | Zynga | Features focused on monetization, engagement and player retention |
+| Aircraft Deicing Training | VR | Juego Studio | Immersive training for aircraft ground staff |
+| Kalutai Card Game | Card | Personal / Studio | Mobile take on the classic Donkey card game with online multiplayer |
 
-- Systems design (gameplay loops, economies)
-- Level & encounter design
-- Prototyping (Unity, Unreal)
-- Gameplay tuning and metrics-driven iteration
-- Narrative & content design
-- Scripting: C#, Blueprints
-- Live Ops & monetization design
-- Player research & playtesting
-- Cross-disciplinary collaboration & leadership
+## Skills
 
-Selected projects
+Game design, UX design, prototyping, wireframing, live operations, documentation, presentation, and systems and economy design.
 
-1. Project Name — Role
-   - Short summary (1–2 lines). What the project is and your contribution.
-   - Highlights: key systems, tools used, impact or metrics.
-   - Link: (add link)
+## Updating the site
 
-2. Project Name — Role
-   - Short summary and highlights.
-   - Link: (add link)
-
-3. Project Name — Role
-   - Short summary and highlights.
-   - Link: (add link)
-
-Want me to fill these in with real content?
-- Paste your project names, roles, short descriptions, and any links here and I will update this README and create dedicated project pages in the repo.
-
-Contact
-
-- Please add your preferred contact method (email, website, LinkedIn) in this section.
-
-Publish as a GitHub Pages site
-
-- I added a simple GitHub Pages-ready page at /docs/index.html. To publish it: go to the repository Settings → Pages → select the branch `main` and the folder `docs/`, then Save.
-
-Notes
-
-- The resume PDF is included in this repo as `Samuel Parera - Resume.pdf` and is linked above.
-- If you want images, screenshots, or videos added, upload them to `assets/` and tell me the paths; I will add them to the portfolio pages.
+The whole site is `index.html`. To add screenshots, videos or links to a project, put images in `images/` and edit the `projects` list near the bottom of that file. The comments there show the format.
