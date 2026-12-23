@@ -303,7 +303,7 @@
   <section class="part" id="ai">
     <div class="wrap">
       <h2>Working with AI</h2>
-      <p class="lead">I plan to keep making games, using AI at every step to explore and build faster. The design decisions stay mine.</p>
+      <p class="lead">I plan to keep making games, using AI at every step to explore and build faster. The design decisions stay mine. <a href="#dustwake">Dustwake</a> is one of those experiments.</p>
       <table>
         <thead><tr><th scope="col">Step</th><th scope="col">AI helps me</th><th scope="col">I decide</th></tr></thead>
         <tbody>
@@ -384,6 +384,7 @@
 <script>
   /* =========================================================
      PROJECT DATA. This is the only part you edit to add media.
+     Projects show in this order, newest first.
 
      bg    : the background colour while this game is on screen.
      media : images and videos. The first one is shown large.
@@ -398,9 +399,9 @@
   const projects = [
     {
       id:"dustwake", sym:"cards", bg:"#7C2D12",
-      title:"Dustwake", type:"Adventure", studio:"Personal project", ip:false,
+      title:"Dustwake", type:"AI-assisted game experimentation", studio:"Personal project", ip:false,
       blurb:"Armed sand ships in a desert that has run dry.",
-      description:"A top-down 3D adventure for the browser. You captain an armed sand ship in a desert that has run dry, hunting raiders and finding out who really took the water. Pick one of five starter ships, sail between three cities, and choose your fights: battles are turn-based duels where every ship carries its reels on deck, and each winning line damages the enemy. Beaten raiders drop scrap to buy bigger ships.",
+      description:"An experiment in making games with the help of AI: a top-down 3D adventure for the browser. You captain an armed sand ship in a desert that has run dry, hunting raiders and finding out who really took the water. Pick one of five starter ships, sail between three cities, and choose your fights: battles are turn-based duels where every ship carries its reels on deck, and each winning line damages the enemy. Beaten raiders drop scrap to buy bigger ships.",
       did:[],
       media:[
         { type:"image", src:"images/dustwake-1.jpg", alt:"The Cinder, a six-wheeled sand ship with red sails, in the city of Saltspire" },
@@ -409,6 +410,34 @@
         { type:"image", src:"images/dustwake-4.jpg", alt:"Choosing one of five starter ships" }
       ],
       links:[]
+    },
+    {
+      id:"wizard-of-oz-slots", sym:"oz", bg:"#0A4F3A",
+      title:"Wizard of Oz Slots", type:"Slots", studio:"Zynga", ip:true,
+      blurb:"Slot machines and new mechanics for the official IP.",
+      description:"Designed multiple slot machines and unique game mechanics for Zynga's official Wizard of Oz IP. Work spanned reel math and feature design through documentation and live implementation, always focused on monetization, retention, and keeping the fantasy of the IP alive across every spin.",
+      did:["Reel math","Feature design","Documentation","Live implementation"],
+      media:[
+        { type:"image", src:"images/oz-1.jpg", alt:"Emerald Blaze slot machine with the Wicked Witch" },
+        { type:"image", src:"images/oz-2.jpg", alt:"Fire and Riches slot machine" },
+        { type:"image", src:"images/oz-3.jpg", alt:"City of Wonder slot machine with the Tin Man" },
+        { type:"video", id:"ni2o0xHTxQY", label:"trailer", poster:"images/oz-trailer.jpg" }
+      ],
+      links:[ { label:"Get it on Google Play", url:"https://play.google.com/store/apps/details?id=com.zynga.wizardofoz" } ]
+    },
+    {
+      id:"willy-wonka-slots", sym:"wonka", bg:"#5A2183",
+      title:"Willy Wonka Vegas Casino Slots", type:"Slots", studio:"Zynga", ip:true,
+      blurb:"Features aimed at engagement and retention.",
+      description:"Contributed multiple features across this Vegas-style casino title, each targeting monetization, engagement and player retention. Involved end-to-end from ideation and market research through to implementation alongside cross-functional teams.",
+      did:["Ideation","Market research","Feature design","Implementation"],
+      media:[
+        { type:"image", src:"images/wonka-1.jpg", alt:"Willy Wonka slot machine art" },
+        { type:"image", src:"images/wonka-2.jpg", alt:"A Grand prize board with an Oompa Loompa" },
+        { type:"image", src:"images/wonka-3.jpg", alt:"Several Willy Wonka slot machines" },
+        { type:"video", id:"8JNSayjJI6o", label:"trailer", poster:"images/wonka-trailer.jpg" }
+      ],
+      links:[ { label:"Get it on Google Play", url:"https://play.google.com/store/apps/details?id=com.zynga.wonka" } ]
     },
     {
       id:"room-flip", sym:"room", bg:"#8A1E4F",
@@ -434,37 +463,12 @@
       links:[]
     },
     {
-      id:"story-of-ancients", sym:"castle", bg:"#3D5A14",
-      title:"Story of Ancients", type:"RTS", studio:"Juego Studio", ip:false,
-      blurb:"Bases, alliances and territory wars in a 4X.",
-      description:"A multiplayer 4X real-time strategy game built around base-building, alliances and territory wars. The work was designing the systems and economy that keep long-form strategy sessions balanced and tense.",
-      did:["Systems design","Economy design"],
-      media:[
-        { type:"image", src:"images/story-of-ancients.jpg", alt:"Story of Ancients: a town map, battles and characters" }
-      ],
-      links:[ { label:"More at Juego Studio", url:"https://www.juegostudio.com/portfolio/story-of-ancients" } ]
-    },
-    {
-      id:"wizard-of-oz-slots", sym:"oz", bg:"#0A4F3A",
-      title:"Wizard of Oz Slots", type:"Slots", studio:"Zynga", ip:true,
-      blurb:"Slot machines and new mechanics for the official IP.",
-      description:"Designed multiple slot machines and unique game mechanics for Zynga's official Wizard of Oz IP. Work spanned reel math and feature design through documentation and live implementation, always focused on monetization, retention, and keeping the fantasy of the IP alive across every spin.",
-      did:["Reel math","Feature design","Documentation","Live implementation"],
-      media:[
-        { type:"image", src:"images/oz-1.jpg", alt:"Emerald Blaze slot machine with the Wicked Witch" },
-        { type:"image", src:"images/oz-2.jpg", alt:"Fire and Riches slot machine" },
-        { type:"image", src:"images/oz-3.jpg", alt:"City of Wonder slot machine with the Tin Man" },
-        { type:"video", id:"ni2o0xHTxQY", label:"trailer", poster:"images/oz-trailer.jpg" }
-      ],
-      links:[ { label:"Get it on Google Play", url:"https://play.google.com/store/apps/details?id=com.zynga.wizardofoz" } ]
-    },
-    {
-      id:"ar-pro-pong", sym:"pong", bg:"#B3261E",
-      title:"AR Pro Pong", type:"AR", studio:"Juego Studio", ip:false,
-      blurb:"Beer pong on any real table, through your phone.",
-      description:"Designed an AR beer-pong game using mobile-based surface tracking, mapping a physical party game onto real tabletops through the phone camera.",
+      id:"aircraft-deicing", sym:"ice", bg:"#0F6070",
+      title:"Aircraft Deicing Training", type:"VR", studio:"Juego Studio", ip:false,
+      blurb:"Ground crews practise a safety-critical job in VR.",
+      description:"Created an immersive VR training experience teaching aircraft ground staff correct deicing procedures, translating a real-world, safety-critical process into a repeatable, hands-on simulation.",
       did:[],
-      media:[ { type:"video", id:"M9SCaS6Uld0", label:"gameplay by AR Critic", poster:"images/ar-pro-pong.jpg" } ],
+      media:[],
       links:[]
     },
     {
@@ -479,27 +483,15 @@
       links:[ { label:"More at Juego Studio", url:"https://www.juegostudio.com/portfolio/strong-watch" } ]
     },
     {
-      id:"willy-wonka-slots", sym:"wonka", bg:"#5A2183",
-      title:"Willy Wonka Vegas Casino Slots", type:"Slots", studio:"Zynga", ip:true,
-      blurb:"Features aimed at engagement and retention.",
-      description:"Contributed multiple features across this Vegas-style casino title, each targeting monetization, engagement and player retention. Involved end-to-end from ideation and market research through to implementation alongside cross-functional teams.",
-      did:["Ideation","Market research","Feature design","Implementation"],
+      id:"story-of-ancients", sym:"castle", bg:"#3D5A14",
+      title:"Story of Ancients", type:"RTS", studio:"Juego Studio", ip:false,
+      blurb:"Bases, alliances and territory wars in a 4X.",
+      description:"A multiplayer 4X real-time strategy game built around base-building, alliances and territory wars. The work was designing the systems and economy that keep long-form strategy sessions balanced and tense.",
+      did:["Systems design","Economy design"],
       media:[
-        { type:"image", src:"images/wonka-1.jpg", alt:"Willy Wonka slot machine art" },
-        { type:"image", src:"images/wonka-2.jpg", alt:"A Grand prize board with an Oompa Loompa" },
-        { type:"image", src:"images/wonka-3.jpg", alt:"Several Willy Wonka slot machines" },
-        { type:"video", id:"8JNSayjJI6o", label:"trailer", poster:"images/wonka-trailer.jpg" }
+        { type:"image", src:"images/story-of-ancients.jpg", alt:"Story of Ancients: a town map, battles and characters" }
       ],
-      links:[ { label:"Get it on Google Play", url:"https://play.google.com/store/apps/details?id=com.zynga.wonka" } ]
-    },
-    {
-      id:"aircraft-deicing", sym:"ice", bg:"#0F6070",
-      title:"Aircraft Deicing Training", type:"VR", studio:"Juego Studio", ip:false,
-      blurb:"Ground crews practise a safety-critical job in VR.",
-      description:"Created an immersive VR training experience teaching aircraft ground staff correct deicing procedures, translating a real-world, safety-critical process into a repeatable, hands-on simulation.",
-      did:[],
-      media:[],
-      links:[]
+      links:[ { label:"More at Juego Studio", url:"https://www.juegostudio.com/portfolio/story-of-ancients" } ]
     },
     {
       id:"kalutai", sym:"cards", bg:"#22335C",
@@ -508,6 +500,15 @@
       description:"A mobile version of the classic 'Donkey' card game, featuring online multiplayer and smart AI bots so players always have an opponent.",
       did:[],
       media:[],
+      links:[]
+    },
+    {
+      id:"ar-pro-pong", sym:"pong", bg:"#B3261E",
+      title:"AR Pro Pong", type:"AR", studio:"Juego Studio", ip:false,
+      blurb:"Beer pong on any real table, through your phone.",
+      description:"Designed an AR beer-pong game using mobile-based surface tracking, mapping a physical party game onto real tabletops through the phone camera.",
+      did:[],
+      media:[ { type:"video", id:"M9SCaS6Uld0", label:"gameplay by AR Critic", poster:"images/ar-pro-pong.jpg" } ],
       links:[]
     }
   ];
