@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Battle slots: when every spin is an attack</title>
+<meta name="description" content="How Dustwake turns a slot machine into a weapon you build, one symbol at a time." />
+<link rel="canonical" href="https://samuelparera.github.io/blog/battle-slots.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://samuelparera.github.io/blog/battle-slots.html" />
+<meta property="og:title" content="Battle slots: when every spin is an attack" />
+<meta property="og:description" content="How Dustwake turns a slot machine into a weapon you build, one symbol at a time." />
+<meta property="og:image" content="https://samuelparera.github.io/images/dustwake-2.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D2BB8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23fff'%3ESP%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="blog.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="name" href="../">Samuel Parera</a>
+  <nav aria-label="Main"><a href="../#work">Games</a><a href="./">Blog</a></nav>
+</div></header>
+<main id="main"><article>
+  <div class="top"><div class="in">
+    <h1>Battle slots: when every spin is an attack</h1>
+    <p>How Dustwake turns a slot machine into a weapon you build, one symbol at a time.</p>
+    <time datetime="2026-12-24">24 December 2026</time>
+  </div></div>
+  <div class="hero"><img src="../images/dustwake-2.jpg" alt="A Dustwake battle seen from above: two ships side by side, each with slot reels on its deck" width="1280" height="720" /></div>
+
+  <div class="text">
+    <p>A slot machine asks one question: did you win? A battle slot asks a second one: what did that win do to the ship next to you?</p>
+    <p>That is the idea behind the battles in <a href="../#dustwake">Dustwake</a>, my AI-assisted game experiment about armed sand ships. Each ship carries a slot machine on its deck. You spin, then your opponent spins, and every winning payline is a hit. The first ship to run out of health loses.</p>
+
+    <h2>There is no bet</h2>
+    <p>Spinning costs nothing. The payout is damage, and what you can lose is the fight. Beat a raider and you strip scrap from the wreck, which buys bigger ships.</p>
+
+    <h2>Symbols are moves</h2>
+    <p>On a normal slot, symbols mostly differ in how much they pay. Here some of them also do something else.</p>
+    <table>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Base damage for three</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bone</th><td>4</td><td>A small hit</td></tr>
+        <tr><th scope="row">Harpoon</th><td>14</td><td>A heavy hit, offered less often as a reward</td></tr>
+        <tr><th scope="row">Water</th><td>4</td><td>Repairs you for the damage it deals</td></tr>
+        <tr><th scope="row">Moon</th><td>6</td><td>Does double damage at night</td></tr>
+        <tr><th scope="row">Sun</th><td>14</td><td>Stands in for any symbol</td></tr>
+      </tbody>
+    </table>
+    <p>So the time of day matters. Reels loaded with Moons are ordinary at noon and dangerous after dark.</p>
+
+    <h2>You build the machine</h2>
+    <p>Luck decides where the reels stop. You decide what is on them.</p>
+    <ul>
+      <li>Every reel holds eight symbols, and you can swap any of them.</li>
+      <li>After a win you choose one new symbol from three. One of the three is always your opponent's favourite, so who you fight shapes what you can build.</li>
+      <li>A reel can hold three copies of a symbol at most, and only one Sun.</li>
+    </ul>
+    <p>It works like building a deck in a card game. The reel editor shows your average damage per spin as you swap, so you can see whether a change helped.</p>
+    <figure>
+      <div class="lines" role="img" aria-label="The five paylines on a three by three machine: the three rows and the two diagonals">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="1" y="21" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="21" y="21" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="41" y="21" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="1" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><polyline points="10,30 30,30 50,30" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="21" y="1" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="41" y="1" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="1" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="1" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><polyline points="10,10 30,10 50,10" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="1" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="1" y="41" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="21" y="41" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="41" y="41" width="18" height="18" rx="3" fill="#E3A98F"/><polyline points="10,50 30,50 50,50" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="21" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="1" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="21" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="41" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="1" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="41" width="18" height="18" rx="3" fill="#E3A98F"/><polyline points="10,10 30,30 50,50" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="1" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="1" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="1" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="21" y="21" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="41" y="21" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="1" y="41" width="18" height="18" rx="3" fill="#E3A98F"/><rect x="21" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><rect x="41" y="41" width="18" height="18" rx="3" fill="#F0E2DB"/><polyline points="10,50 30,30 50,10" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <figcaption>The five paylines on a starter ship. One spin can hit on several at once.</figcaption>
+    </figure>
+
+    <h2>A bigger ship is a bigger machine</h2>
+    <p>Starter ships run three reels and three rows, with five paylines. The largest, the Leviathan, runs five reels and four rows, with ten. Longer matches hit harder too: four in a row does double damage, and five does four times as much.</p>
+    <p>Each ship also has a perk that suits a different way to play. The Cinder adds 40% to Flame damage. The Dromedary repairs itself after every spin. The Kestrel spins twice on its first turn.</p>
+    <figure>
+      <img src="../images/dustwake-4.jpg" alt="Choosing a ship in Dustwake, with the Cinder selected and its perk shown" width="1280" height="720" loading="lazy" />
+      <figcaption>Choosing a starter ship. The perk hints at which symbols to collect.</figcaption>
+    </figure>
+
+    <h2>Your opponent has one too</h2>
+    <p>Raiders spin their own reels, and you can watch them do it. A Burner's reels are heavy with Flame. A Water Hauler repairs itself as it hits you. The more often you beat a kind of raider, the tougher the next one gets.</p>
+    <p>You can read an opponent by their machine, then change yours to answer it.</p>
+
+    <h2>The part to get right</h2>
+    <p>The hard balance is between luck and choice. If the reels decide everything, building them is pointless. If the build decides everything, the spin has no suspense. With the basic starting reels, about half of all spins land at least one hit, so a miss is common and a good build has room to show.</p>
+    <p>Dustwake is still an experiment, and this is the part I expect to keep tuning.</p>
+  </div>
+</article></main>
+<footer><div class="wrap"><a href="../">Back to the portfolio</a><span>© 2026 Samuel Parera</span></div></footer>
+</body>
+</html>
